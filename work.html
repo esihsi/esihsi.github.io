@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work &amp; Architecture — Anshuman Upadhyay</title>
+  <meta name="description" content="Six high-scale production systems at American Express, four interactive architecture blueprints, and technical stack cross-reference by Anshuman Upadhyay.">
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="canonical" href="https://esihsi.github.io/work.html">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('au-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="Anshuman Upadhyay home">
+        <span class="brand-mark" aria-hidden="true">AU</span>
+        <span>Anshuman Upadhyay</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./work.html" class="active" aria-current="page">Work</a>
+        <a href="./experience.html">Experience</a>
+        <a href="./ai.html">AI Lab</a>
+        <a href="./comments.html">Comments</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-trigger" id="cmd-open-btn" aria-label="Quick search and jump">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span class="cmd-label">Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
+        <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-resume-nav">
+          Resume
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="./index.html">Home</a>
+    <a href="./work.html">Work &amp; Architecture</a>
+    <a href="./experience.html">Experience &amp; Education</a>
+    <a href="./ai.html">AI Lab</a>
+    <a href="./comments.html">Comments</a>
+    <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener" class="btn btn-primary mobile-resume">Download Resume (PDF)</a>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Work &amp; Architecture</span>
+        <h1>Six systems built to run <em>without flinching</em>.</h1>
+        <p class="section-subtitle">
+          Production payment networks, global resiliency, regulatory guardrails, and a 500-engineer Hybrid RAG knowledge platform at American Express.
+        </p>
+
+        <div class="metrics-strip reveal" aria-label="Production scale highlights">
+          <div class="metric-cell">
+            <span class="metric-value tabular" data-count-prefix="$" data-count-target="60" data-count-decimals="0" data-count-suffix="B+/yr">$60B+/yr</span>
+            <span class="metric-label">Annual revenue protected</span>
+            <span class="metric-sub">99.999% uptime · 7 global DCs</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value tabular" data-count-target="100" data-count-decimals="0" data-count-suffix="K w/s">100K w/s</span>
+            <span class="metric-label">Settlement write throughput</span>
+            <span class="metric-sub">15ms P90 write · 20ms P90 read</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value tabular">1h → 5m</span>
+            <span class="metric-label">MTTR recovery drop</span>
+            <span class="metric-sub">Org-wide Prometheus &amp; Grafana</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value tabular" data-count-target="500" data-count-decimals="0" data-count-suffix="+ devs">500+ devs</span>
+            <span class="metric-label">Adopted AI knowledge base</span>
+            <span class="metric-sub">Hybrid RAG · 100+ repos indexed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Case Studies -->
+    <section class="section section-alt" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Case Studies</span>
+            <h2 class="section-title">Click any system for the engineering brief.</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter case studies by domain">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all" id="filter-all">All (6)</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="payments" id="filter-payments">Payments</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="resiliency" id="filter-resiliency">Resiliency</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="regulatory" id="filter-regulatory">Regulatory</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="ai" id="filter-ai">AI Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <button type="button" class="project-card reveal" data-category="resiliency payments" data-project-id="global-resiliency" id="card-global-resiliency">
+            <div class="project-meta-top">
+              <span class="project-domain">Resiliency · Active-Active NeMo</span>
+              <span>01</span>
+            </div>
+            <h3>Global Active-Active Data Resiliency</h3>
+            <p>Spearheaded roadmap and architecture (leading 15 engineers, impacting 50+) for active-active Kafka replication across 7 global datacenters with &lt;15 min RPO. Authored 10+ ADRs adopted by 15+ teams.</p>
+            <div class="project-stat-row">
+              <div class="stat-pair"><strong>24K QPS</strong><span>99.999% availability</span></div>
+              <div class="stat-pair"><strong>$60B+ / yr</strong><span>Annual revenue backed</span></div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Kafka</span><span class="tag">7 Global DCs</span><span class="tag">Go / Java</span><span class="tag">10+ ADRs</span>
+            </div>
+            <div class="project-footer">
+              <span>Read engineering brief <span class="arrow">→</span></span>
+              <span class="scope-note">15 engineers led</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-category="payments regulatory" data-project-id="clearing-auth" id="card-clearing-auth">
+            <div class="project-meta-top">
+              <span class="project-domain">Payments · Authorization &amp; Settlement</span>
+              <span>02</span>
+            </div>
+            <h3>Clearing-to-Auth Matching Engine</h3>
+            <p>Architected a Java 25 / Vert.x fuzzy-matching engine backed by YugabyteDB processing 60M daily tx (240M msgs/day) at 99% accuracy — and cut MTTR from 1 hr to 5 mins org-wide.</p>
+            <div class="project-stat-row">
+              <div class="stat-pair"><strong>100K w/s</strong><span>15ms P90 write latency</span></div>
+              <div class="stat-pair"><strong>99%</strong><span>Matching accuracy</span></div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Java 25</span><span class="tag">Vert.x</span><span class="tag">YugabyteDB</span><span class="tag">Prometheus</span>
+            </div>
+            <div class="project-footer">
+              <span>Read engineering brief <span class="arrow">→</span></span>
+              <span class="scope-note">PCI-DSS &amp; RBI</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-category="ai" data-project-id="ai-knowledge-base" id="card-ai-knowledge-base">
+            <div class="project-meta-top">
+              <span class="project-domain">Production AI · Multi-Step RAG</span>
+              <span>03</span>
+            </div>
+            <h3>Internal AI Knowledge Base Platform</h3>
+            <p>Built a Python versioned code-to-knowledge platform indexing 100+ microservice repos via hybrid retrieval (BM25 + dense embeddings), cross-encoder reranking, self-validation, and data guardrails.</p>
+            <div class="project-stat-row">
+              <div class="stat-pair"><strong>500+ devs</strong><span>Adopted across Amex</span></div>
+              <div class="stat-pair"><strong>100+ repos</strong><span>Versioned indexing</span></div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Python</span><span class="tag">Hybrid RAG</span><span class="tag">BM25 + Dense</span><span class="tag">Reranking</span>
+            </div>
+            <div class="project-footer">
+              <span>Read engineering brief <span class="arrow">→</span></span>
+              <span class="scope-note">Multi-step RAG</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-category="resiliency payments" data-project-id="global-migration" id="card-global-migration">
+            <div class="project-meta-top">
+              <span class="project-domain">Migration · Clearing, Pricing &amp; Settlement</span>
+              <span>04</span>
+            </div>
+            <h3>Global CPnS Migration</h3>
+            <p>Led technical migration of 60M daily CPnS transactions protecting $60B+ annual revenue (+10% YoY), orchestrating Apache Spark pipelines replicating 60M daily auth records in under 5 minutes.</p>
+            <div class="project-stat-row">
+              <div class="stat-pair"><strong>60M &lt; 5m</strong><span>Spark auth replication</span></div>
+              <div class="stat-pair"><strong>$60B+ / yr</strong><span>+10% YoY revenue</span></div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Apache Spark</span><span class="tag">Kafka</span><span class="tag">Couchbase</span><span class="tag">OpenShift</span>
+            </div>
+            <div class="project-footer">
+              <span>Read engineering brief <span class="arrow">→</span></span>
+              <span class="scope-note">60M tx / day</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-category="regulatory resiliency" data-project-id="india-localization" id="card-india-localization">
+            <div class="project-meta-top">
+              <span class="project-domain">Cloud-Native · RBI Data Localization</span>
+              <span>05</span>
+            </div>
+            <h3>India Disputes Resolution System</h3>
+            <p>Led architecture and deployment of a cloud-native disputes subsystem handling local and cross-border financial &amp; non-financial disputes in India and globally, plus a customer dispute-tracking portal.</p>
+            <div class="project-stat-row">
+              <div class="stat-pair"><strong>$30B / yr</strong><span>Disputes settled</span></div>
+              <div class="stat-pair"><strong>End-to-End</strong><span>API + Lifecycle Portal</span></div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">ElasticSearch</span>
+            </div>
+            <div class="project-footer">
+              <span>Read engineering brief <span class="arrow">→</span></span>
+              <span class="scope-note">RBI Mandate</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-category="regulatory payments" data-project-id="daily-limits" id="card-daily-limits">
+            <div class="project-meta-top">
+              <span class="project-domain">Regulatory · Real-Time Streaming</span>
+              <span>06</span>
+            </div>
+            <h3>Real-Time Daily Transaction Limits</h3>
+            <p>Engineered real-time Java 25 / Vert.x issuer verification streaming backed by Cassandra to enforce RBI daily spend limits with deterministic tail latency at peak India volume.</p>
+            <div class="project-stat-row">
+              <div class="stat-pair"><strong>100ms P90</strong><span>at 6K TPS sustained</span></div>
+              <div class="stat-pair"><strong>$20M / mo</strong><span>India volume guarded</span></div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Java 25</span><span class="tag">Vert.x</span><span class="tag">Cassandra</span><span class="tag">Redis</span>
+            </div>
+            <div class="project-footer">
+              <span>Read engineering brief <span class="arrow">→</span></span>
+              <span class="scope-note">RBI Mandate</span>
+            </div>
+          </button>
+        </div>
+
+        <p class="projects-disclaimer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+          All six systems ran in production at American Express; source code is proprietary. Open-source AI experiments live on GitHub.
+        </p>
+      </div>
+    </section>
+
+    <!-- Architecture Explorer -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Interactive Blueprint</span>
+            <h2 class="section-title">How the systems hold together under load.</h2>
+            <p class="section-subtitle">
+              Switch between four generalized production topologies and click any node to inspect its role, tech stack, and SLA target.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-shell reveal">
+          <div class="arch-tabs" role="tablist" aria-label="Architecture blueprints">
+            <button type="button" class="arch-tab active" role="tab" aria-selected="true" data-arch="resiliency" id="arch-tab-resiliency">
+              <span class="arch-tab-title">7-DC Active-Active</span>
+              <span class="arch-tab-meta">24k QPS · &lt;15m RPO · 99.999%</span>
+            </button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="matching" id="arch-tab-matching">
+              <span class="arch-tab-title">Clearing-to-Auth</span>
+              <span class="arch-tab-meta">100k w/s · 15ms P90 · 99%</span>
+            </button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="rag" id="arch-tab-rag">
+              <span class="arch-tab-title">Hybrid RAG Engine</span>
+              <span class="arch-tab-meta">100+ repos · 500+ engineers</span>
+            </button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="limits" id="arch-tab-limits">
+              <span class="arch-tab-title">Daily Limits Stream</span>
+              <span class="arch-tab-meta">6k TPS · 100ms P90 · RBI</span>
+            </button>
+          </div>
+
+          <div class="arch-body">
+            <div class="arch-canvas-wrap">
+              <div class="arch-canvas-hint">
+                <span>Conceptual topology · Click any node to inspect</span>
+                <span id="arch-throughput-badge">24,000 QPS peak</span>
+              </div>
+              <svg id="arch-svg" class="arch-svg" viewBox="0 0 680 280" role="img" aria-label="Interactive system architecture diagram"></svg>
+            </div>
+
+            <aside class="arch-inspector" id="arch-inspector" aria-live="polite">
+              <span class="inspector-kicker" id="insp-kicker">Node Details</span>
+              <h3 id="insp-title">Select a component</h3>
+              <p id="insp-desc">Click any node in the flow diagram to explore its responsibility and operational guardrails.</p>
+              <div class="inspector-sla">
+                <span>Role &amp; Target</span>
+                <strong id="insp-sla">—</strong>
+              </div>
+              <div class="project-tags" id="insp-tags"></div>
+              <p class="inspector-note">
+                Diagram illustrates generalized architectural patterns from Anshuman's public resume — no confidential internal topology is exposed.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Stack Matrix -->
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Technical Toolkit</span>
+            <h2 class="section-title">Click any technology to trace where it ran.</h2>
+          </div>
+        </div>
+
+        <div class="stack-list reveal" id="stack-list">
+          <div class="stack-row">
+            <span class="stack-category">Languages &amp; APIs</span>
+            <div class="stack-chips">
+              <button type="button" class="stack-chip" data-tech="Java 25">Java 25</button>
+              <button type="button" class="stack-chip" data-tech="Golang">Golang</button>
+              <button type="button" class="stack-chip" data-tech="Python">Python</button>
+              <button type="button" class="stack-chip" data-tech="Vert.x">Vert.x</button>
+              <button type="button" class="stack-chip" data-tech="Spring Boot">Spring Boot</button>
+              <button type="button" class="stack-chip" data-tech="Apache Spark">Apache Spark</button>
+              <button type="button" class="stack-chip" data-tech="REST / gRPC">REST &amp; gRPC</button>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="stack-category">Distributed &amp; Data</span>
+            <div class="stack-chips">
+              <button type="button" class="stack-chip active" data-tech="Apache Kafka">Apache Kafka</button>
+              <button type="button" class="stack-chip" data-tech="YugabyteDB">YugabyteDB (YCQL)</button>
+              <button type="button" class="stack-chip" data-tech="Cassandra">Cassandra</button>
+              <button type="button" class="stack-chip" data-tech="Redis">Redis</button>
+              <button type="button" class="stack-chip" data-tech="Couchbase">Couchbase</button>
+              <button type="button" class="stack-chip" data-tech="ElasticSearch">ElasticSearch</button>
+              <button type="button" class="stack-chip" data-tech="S3">S3</button>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="stack-category">Cloud, Edge &amp; IaC</span>
+            <div class="stack-chips">
+              <button type="button" class="stack-chip" data-tech="Kubernetes">Kubernetes</button>
+              <button type="button" class="stack-chip" data-tech="OpenShift">OpenShift</button>
+              <button type="button" class="stack-chip" data-tech="Docker">Docker</button>
+              <button type="button" class="stack-chip" data-tech="Terraform">Terraform</button>
+              <button type="button" class="stack-chip" data-tech="Envoy">Envoy</button>
+              <button type="button" class="stack-chip" data-tech="Nginx">Nginx</button>
+              <button type="button" class="stack-chip" data-tech="Consul">Consul</button>
+              <button type="button" class="stack-chip" data-tech="Vault">Vault</button>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="stack-category">Observability &amp; AI</span>
+            <div class="stack-chips">
+              <button type="button" class="stack-chip" data-tech="Prometheus">Prometheus</button>
+              <button type="button" class="stack-chip" data-tech="Grafana">Grafana</button>
+              <button type="button" class="stack-chip" data-tech="Hybrid RAG">Hybrid RAG</button>
+              <button type="button" class="stack-chip" data-tech="PyTorch">PyTorch</button>
+              <button type="button" class="stack-chip" data-tech="DDPMs">DDPMs</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-detail" id="stack-detail" aria-live="polite">
+          <div class="stack-detail-text" id="stack-detail-text"></div>
+          <div class="stack-detail-links" id="stack-detail-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Anshuman Upadhyay · Bengaluru, India</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./experience.html">Experience</a>
+        <a href="./ai.html">AI Lab</a>
+        <a href="./comments.html">Comments</a>
+        <a href="https://x.com/esihsi" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://linkedin.com/in/esihsi" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" id="back-to-top" aria-label="Scroll back to top">Top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Drawer -->
+  <div class="drawer-backdrop" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <span class="mono" id="drawer-eyebrow">Engineering Brief</span>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close engineering brief">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="drawer-prev">← Previous</button>
+        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);" id="drawer-counter">1 / 6</span>
+        <button type="button" class="btn btn-primary btn-sm" id="drawer-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Quick navigation" aria-hidden="true">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-muted)">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to a page, system, or action…" autocomplete="off">
+        <kbd style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);border:1px solid var(--border);padding:2px 6px;border-radius:4px;">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>

@@ -1,13 +1,16 @@
 /* ==========================================================================
-   Anshuman Upadhyay — Portfolio Interactions (Updated for Latest CV)
-   6 Case Studies · 4 Architecture Blueprints (incl. Hybrid RAG)
-   DDPM Scrubber · Stack Cross-Reference · Command Palette · Theme Toggle
+   Anshuman Upadhyay — Multi-Page Portfolio Interactions
+   Home · Work & Architecture · Experience · AI Lab · Comments (Giscus)
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const EMAIL = 'anshumanupadhyay1@gmail.com';
+  const TWITTER_URL = 'https://x.com/esihsi';
+  const LINKEDIN_URL = 'https://linkedin.com/in/esihsi';
+  const GITHUB_URL = 'https://github.com/esihsi';
+  const COLAB_URL = 'https://github.com/esihsi/colab-ML';
   const RESUME_URL = './AnshumanUpadhyayResume.pdf';
 
   /* ---------- Verified Production Case Study Data (AnshumanUpadhyayResume.pdf) ---------- */
@@ -150,7 +153,7 @@
     }
   ];
 
-  /* ---------- Interactive Architecture Blueprints (4 topologies) ---------- */
+  /* ---------- Interactive Architecture Blueprints ---------- */
   const ARCH_BLUEPRINTS = {
     resiliency: {
       badge: '24,000 QPS · 99.999% uptime',
@@ -226,7 +229,7 @@
   const STACK_MAP = {
     'Java 25': { note: 'Core backend runtime powering high-throughput Clearing-to-Auth matching (100k w/s) and real-time Daily Limits streaming (6k TPS), plus earlier Oracle Cloud REST APIs.', projects: ['clearing-auth', 'daily-limits'] },
     Golang: { note: 'Used for high-concurrency distributed infrastructure services and cloud networking paths.', projects: ['global-resiliency'] },
-    Python: { note: 'Powered the internal AI Knowledge Base Platform (500+ Amex engineers) and IISc DDPM generative modeling experiments.', projects: ['ai-knowledge-base'], external: { label: 'Open colab-ML ↗', href: 'https://github.com/esihsi/colab-ML' } },
+    Python: { note: 'Powered the internal AI Knowledge Base Platform (500+ Amex engineers) and IISc DDPM generative modeling experiments.', projects: ['ai-knowledge-base'], external: { label: 'Open colab-ML ↗', href: COLAB_URL } },
     'Vert.x': { note: 'Non-blocking reactive JVM toolkit driving 100k write/sec settlement matching and 100ms P90 issuer limit streaming.', projects: ['clearing-auth', 'daily-limits'] },
     'Spring Boot': { note: 'Production microservice framework used across enterprise APIs and the India Disputes Resolution subsystem.', projects: ['india-localization'] },
     'Apache Spark': { note: 'Orchestrated pipelines replicating 60M daily authorization records in under 5 minutes during the Global CPnS Migration.', projects: ['global-migration'] },
@@ -249,8 +252,8 @@
     Prometheus: { note: 'Org-wide flow-level metrics standard that reduced MTTR from 1 hour to 5 minutes across core settlement paths.', projects: ['clearing-auth', 'daily-limits'] },
     Grafana: { note: 'Real-time dashboards giving on-call engineers end-to-end settlement visibility and instant bottleneck isolation.', projects: ['clearing-auth', 'daily-limits'] },
     'Hybrid RAG': { note: 'BM25 + dense embeddings, cross-encoder reranking, multi-step decomposition/synthesis/self-validation, and data guardrails serving 500+ engineers.', projects: ['ai-knowledge-base'] },
-    PyTorch: { note: 'Deep learning framework powering reranking research and IISc Applied AI diffusion model projects.', projects: ['ai-knowledge-base'], external: { label: 'Open colab-ML ↗', href: 'https://github.com/esihsi/colab-ML' } },
-    DDPMs: { note: 'Denoising Diffusion Probabilistic Models capstone completed under IISc Bengaluru Applied AI (Dec 2025, top 0.1%).', projects: [], external: { label: 'Open colab-ML ↗', href: 'https://github.com/esihsi/colab-ML' } }
+    PyTorch: { note: 'Deep learning framework powering reranking research and IISc Applied AI diffusion model projects.', projects: ['ai-knowledge-base'], external: { label: 'Open colab-ML ↗', href: COLAB_URL } },
+    DDPMs: { note: 'Denoising Diffusion Probabilistic Models capstone completed under IISc Bengaluru Applied AI (Dec 2025, top 0.1%).', projects: [], external: { label: 'Open colab-ML ↗', href: COLAB_URL } }
   };
 
   /* ---------- Contact Intent Drafts ---------- */
@@ -273,6 +276,7 @@
   const toastEl = document.getElementById('toast');
   let toastTimer;
   function showToast(msg) {
+    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
@@ -300,6 +304,16 @@
     }
   }
 
+  /* ---------- Giscus Theme Sync (comments.html) ---------- */
+  function syncGiscusTheme(theme) {
+    const iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
   /* ---------- Theme Toggle ---------- */
   const themeToggle = document.getElementById('theme-toggle');
   const iconMoon = document.getElementById('icon-moon');
@@ -307,83 +321,96 @@
 
   function syncThemeIcons() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    iconMoon.style.display = isDark ? 'none' : 'block';
-    iconSun.style.display = isDark ? 'block' : 'none';
+    if (iconMoon) iconMoon.style.display = isDark ? 'none' : 'block';
+    if (iconSun) iconSun.style.display = isDark ? 'block' : 'none';
   }
   syncThemeIcons();
 
+  let drawDDPMRef = null;
   function toggleTheme() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const next = isDark ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('au-theme', next); } catch {}
     syncThemeIcons();
-    drawDDPM(Number(ddpmSlider.value));
+    syncGiscusTheme(next);
+    if (drawDDPMRef) drawDDPMRef();
     showToast(next === 'dark' ? 'Dark theme enabled' : 'Light theme enabled');
   }
-  themeToggle.addEventListener('click', toggleTheme);
+  if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+
+  /* ---------- Load Giscus on comments.html with matching initial theme ---------- */
+  const giscusMount = document.getElementById('giscus-mount');
+  if (giscusMount) {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', 'esihsi/esihsi.github.io');
+    script.setAttribute('data-repo-id', 'R_kgDOQuXYwg');
+    script.setAttribute('data-category', 'General');
+    script.setAttribute('data-category-id', 'DIC_kwDOQuXYws4DOMbj');
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    script.setAttribute('data-lang', 'en');
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+    giscusMount.appendChild(script);
+  }
 
   /* ---------- Mobile Nav ---------- */
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
-  mobileBtn.addEventListener('click', () => {
-    const open = mobileNav.classList.toggle('open');
-    mobileBtn.setAttribute('aria-expanded', String(open));
-  });
-  mobileNav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-      mobileBtn.setAttribute('aria-expanded', 'false');
+  if (mobileBtn && mobileNav) {
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(open));
     });
-  });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
-  /* ---------- Scroll Progress & Active Nav Spy ---------- */
+  /* ---------- Scroll Progress Bar ---------- */
   const progressBar = document.getElementById('scroll-progress');
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-  const sectionIds = navLinks.map(a => a.getAttribute('href').slice(1));
-
   function onScroll() {
+    if (!progressBar) return;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
     progressBar.style.width = pct + '%';
-
-    let current = '';
-    const offset = window.scrollY + 140;
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (el && el.offsetTop <= offset) current = id;
-    }
-    navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Copy Email & Direct Triggers ---------- */
+  /* ---------- Copy Email & Back-to-Top ---------- */
   document.querySelectorAll('[data-copy-email]').forEach(btn => {
     btn.addEventListener('click', () => copyText(EMAIL, 'Email copied: ' + EMAIL));
   });
-  document.getElementById('back-to-top').addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  const aiOpenRagBtn = document.getElementById('ai-open-rag-btn');
-  if (aiOpenRagBtn) {
-    aiOpenRagBtn.addEventListener('click', () => openProject('ai-knowledge-base'));
+  const backToTop = document.getElementById('back-to-top');
+  if (backToTop) {
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   /* ---------- Scroll Reveal & Count-Up ---------- */
   const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        entry.target.querySelectorAll('[data-count-target]').forEach(animateNumber);
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.04 });
-  reveals.forEach(el => io.observe(el));
+  if (reveals.length) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('[data-count-target]').forEach(animateNumber);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.04 });
+    reveals.forEach(el => io.observe(el));
+  }
 
   function animateNumber(el) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -405,26 +432,9 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- Project Filter Tabs ---------- */
+  /* ---------- Case Studies & Drawer (work.html) ---------- */
   const filterTabs = document.querySelectorAll('.filter-tab');
   const projectCards = document.querySelectorAll('.project-card');
-  filterTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const filter = tab.dataset.filter;
-      filterTabs.forEach(t => {
-        t.classList.toggle('active', t === tab);
-        t.setAttribute('aria-selected', String(t === tab));
-      });
-      projectCards.forEach(card => {
-        const cats = card.dataset.category.split(' ');
-        const show = filter === 'all' || cats.includes(filter);
-        card.hidden = !show;
-        if (show) card.classList.add('visible');
-      });
-    });
-  });
-
-  /* ---------- Case Study Drawer ---------- */
   const drawer = document.getElementById('case-drawer');
   const drawerBody = document.getElementById('drawer-body');
   const drawerEyebrow = document.getElementById('drawer-eyebrow');
@@ -433,6 +443,10 @@
   let lastFocused = null;
 
   function openProject(id) {
+    if (!drawer) {
+      window.location.href = './work.html?project=' + encodeURIComponent(id);
+      return;
+    }
     const idx = PROJECTS.findIndex(p => p.id === id);
     if (idx === -1) return;
     activeProjectIdx = idx;
@@ -442,7 +456,8 @@
       drawer.classList.add('open');
       drawer.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      document.getElementById('drawer-close').focus();
+      const closeBtn = document.getElementById('drawer-close');
+      if (closeBtn) closeBtn.focus();
     }
   }
 
@@ -475,442 +490,499 @@
   }
 
   function closeDrawer() {
+    if (!drawer) return;
     drawer.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lastFocused) lastFocused.focus();
   }
 
-  projectCards.forEach(card => {
-    card.addEventListener('click', () => openProject(card.dataset.projectId));
-  });
-  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
-  drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
-  document.getElementById('drawer-prev').addEventListener('click', () => {
-    activeProjectIdx = (activeProjectIdx - 1 + PROJECTS.length) % PROJECTS.length;
-    renderProject(PROJECTS[activeProjectIdx]);
-  });
-  document.getElementById('drawer-next').addEventListener('click', () => {
-    activeProjectIdx = (activeProjectIdx + 1) % PROJECTS.length;
-    renderProject(PROJECTS[activeProjectIdx]);
-  });
-
-  /* ---------- Interactive Architecture Explorer ---------- */
-  const archSvg = document.getElementById('arch-svg');
-  const archTabs = document.querySelectorAll('.arch-tab');
-  const inspTitle = document.getElementById('insp-title');
-  const inspKicker = document.getElementById('insp-kicker');
-  const inspDesc = document.getElementById('insp-desc');
-  const inspSla = document.getElementById('insp-sla');
-  const inspTags = document.getElementById('insp-tags');
-  const archThroughputBadge = document.getElementById('arch-throughput-badge');
-
-  let currentArchKey = 'resiliency';
-  let selectedNodeId = 'rep';
-
-  function renderArch(key) {
-    currentArchKey = key;
-    const bp = ARCH_BLUEPRINTS[key];
-    archThroughputBadge.textContent = bp.badge;
-    if (!bp.nodes.some(n => n.id === selectedNodeId)) {
-      selectedNodeId = bp.nodes[Math.min(3, bp.nodes.length - 1)].id;
-    }
-
-    const ns = 'http://www.w3.org/2000/svg';
-    archSvg.innerHTML = '';
-
-    const defs = document.createElementNS(ns, 'defs');
-    const marker = document.createElementNS(ns, 'marker');
-    marker.setAttribute('id', 'arch-arrow');
-    marker.setAttribute('viewBox', '0 0 10 10');
-    marker.setAttribute('refX', '8');
-    marker.setAttribute('refY', '5');
-    marker.setAttribute('markerWidth', '6');
-    marker.setAttribute('markerHeight', '6');
-    marker.setAttribute('orient', 'auto-start-reverse');
-    const arrowPath = document.createElementNS(ns, 'path');
-    arrowPath.setAttribute('d', 'M 0 1 L 10 5 L 0 9 z');
-    arrowPath.setAttribute('fill', 'currentColor');
-    arrowPath.style.color = 'var(--border-strong)';
-    marker.appendChild(arrowPath);
-    defs.appendChild(marker);
-    archSvg.appendChild(defs);
-
-    bp.edges.forEach((edge, i) => {
-      const isConnected = edge.from === selectedNodeId || edge.to === selectedNodeId;
-      const p = document.createElementNS(ns, 'path');
-      p.setAttribute('d', edge.path);
-      p.setAttribute('class', 'arch-edge' + (isConnected ? ' active' : ''));
-      p.setAttribute('marker-end', 'url(#arch-arrow)');
-      archSvg.appendChild(p);
-
-      const pulse = document.createElementNS(ns, 'path');
-      pulse.setAttribute('d', edge.path);
-      pulse.setAttribute('class', 'arch-pulse');
-      pulse.style.animationDelay = (i * 0.42) + 's';
-      archSvg.appendChild(pulse);
-    });
-
-    bp.nodes.forEach(node => {
-      const g = document.createElementNS(ns, 'g');
-      g.setAttribute('class', 'arch-node' + (node.id === selectedNodeId ? ' selected' : ''));
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', `${node.title}: ${node.sub}`);
-
-      const rect = document.createElementNS(ns, 'rect');
-      rect.setAttribute('x', node.x);
-      rect.setAttribute('y', node.y);
-      rect.setAttribute('width', node.w);
-      rect.setAttribute('height', node.h);
-      g.appendChild(rect);
-
-      const k = document.createElementNS(ns, 'text');
-      k.setAttribute('x', node.x + 12);
-      k.setAttribute('y', node.y + 19);
-      k.setAttribute('class', 'node-kicker');
-      k.textContent = node.kicker;
-      g.appendChild(k);
-
-      const t = document.createElementNS(ns, 'text');
-      t.setAttribute('x', node.x + 12);
-      t.setAttribute('y', node.y + 39);
-      t.setAttribute('class', 'node-title');
-      t.textContent = node.title;
-      g.appendChild(t);
-
-      const s = document.createElementNS(ns, 'text');
-      s.setAttribute('x', node.x + 12);
-      s.setAttribute('y', node.y + 56);
-      s.setAttribute('class', 'node-sub');
-      s.textContent = node.sub;
-      g.appendChild(s);
-
-      const select = () => {
-        selectedNodeId = node.id;
-        renderArch(currentArchKey);
-      };
-      g.addEventListener('click', select);
-      g.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          select();
-        }
+  if (filterTabs.length && projectCards.length) {
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        filterTabs.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          t.setAttribute('aria-selected', String(t === tab));
+        });
+        projectCards.forEach(card => {
+          const cats = card.dataset.category.split(' ');
+          const show = filter === 'all' || cats.includes(filter);
+          card.hidden = !show;
+          if (show) card.classList.add('visible');
+        });
       });
-      archSvg.appendChild(g);
     });
-
-    const active = bp.nodes.find(n => n.id === selectedNodeId) || bp.nodes[0];
-    inspKicker.textContent = active.kicker;
-    inspTitle.textContent = active.title;
-    inspDesc.textContent = active.desc;
-    inspSla.textContent = active.sla;
-    inspTags.innerHTML = active.tech.map(t => `<span class="tag">${t}</span>`).join('');
   }
 
-  archTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
+  if (drawer && projectCards.length) {
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => openProject(card.dataset.projectId));
+    });
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+    drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+    document.getElementById('drawer-prev').addEventListener('click', () => {
+      activeProjectIdx = (activeProjectIdx - 1 + PROJECTS.length) % PROJECTS.length;
+      renderProject(PROJECTS[activeProjectIdx]);
+    });
+    document.getElementById('drawer-next').addEventListener('click', () => {
+      activeProjectIdx = (activeProjectIdx + 1) % PROJECTS.length;
+      renderProject(PROJECTS[activeProjectIdx]);
+    });
+
+    // Deep link: work.html?project=<id>
+    const params = new URLSearchParams(window.location.search);
+    const linked = params.get('project');
+    if (linked && PROJECTS.some(p => p.id === linked)) {
+      setTimeout(() => openProject(linked), 100);
+    }
+  }
+
+  /* ---------- Interactive Architecture Explorer (work.html) ---------- */
+  const archSvg = document.getElementById('arch-svg');
+  if (archSvg) {
+    const archTabs = document.querySelectorAll('.arch-tab');
+    const inspTitle = document.getElementById('insp-title');
+    const inspKicker = document.getElementById('insp-kicker');
+    const inspDesc = document.getElementById('insp-desc');
+    const inspSla = document.getElementById('insp-sla');
+    const inspTags = document.getElementById('insp-tags');
+    const archThroughputBadge = document.getElementById('arch-throughput-badge');
+
+    let currentArchKey = 'resiliency';
+    let selectedNodeId = 'rep';
+
+    function renderArch(key) {
+      currentArchKey = key;
+      const bp = ARCH_BLUEPRINTS[key];
+      archThroughputBadge.textContent = bp.badge;
+      if (!bp.nodes.some(n => n.id === selectedNodeId)) {
+        selectedNodeId = bp.nodes[Math.min(3, bp.nodes.length - 1)].id;
+      }
+
+      const ns = 'http://www.w3.org/2000/svg';
+      archSvg.innerHTML = '';
+
+      const defs = document.createElementNS(ns, 'defs');
+      const marker = document.createElementNS(ns, 'marker');
+      marker.setAttribute('id', 'arch-arrow');
+      marker.setAttribute('viewBox', '0 0 10 10');
+      marker.setAttribute('refX', '8');
+      marker.setAttribute('refY', '5');
+      marker.setAttribute('markerWidth', '6');
+      marker.setAttribute('markerHeight', '6');
+      marker.setAttribute('orient', 'auto-start-reverse');
+      const arrowPath = document.createElementNS(ns, 'path');
+      arrowPath.setAttribute('d', 'M 0 1 L 10 5 L 0 9 z');
+      arrowPath.setAttribute('fill', 'currentColor');
+      arrowPath.style.color = 'var(--border-strong)';
+      marker.appendChild(arrowPath);
+      defs.appendChild(marker);
+      archSvg.appendChild(defs);
+
+      bp.edges.forEach((edge, i) => {
+        const isConnected = edge.from === selectedNodeId || edge.to === selectedNodeId;
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', edge.path);
+        p.setAttribute('class', 'arch-edge' + (isConnected ? ' active' : ''));
+        p.setAttribute('marker-end', 'url(#arch-arrow)');
+        archSvg.appendChild(p);
+
+        const pulse = document.createElementNS(ns, 'path');
+        pulse.setAttribute('d', edge.path);
+        pulse.setAttribute('class', 'arch-pulse');
+        pulse.style.animationDelay = (i * 0.42) + 's';
+        archSvg.appendChild(pulse);
+      });
+
+      bp.nodes.forEach(node => {
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('class', 'arch-node' + (node.id === selectedNodeId ? ' selected' : ''));
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', `${node.title}: ${node.sub}`);
+
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', node.x);
+        rect.setAttribute('y', node.y);
+        rect.setAttribute('width', node.w);
+        rect.setAttribute('height', node.h);
+        g.appendChild(rect);
+
+        const k = document.createElementNS(ns, 'text');
+        k.setAttribute('x', node.x + 12);
+        k.setAttribute('y', node.y + 19);
+        k.setAttribute('class', 'node-kicker');
+        k.textContent = node.kicker;
+        g.appendChild(k);
+
+        const t = document.createElementNS(ns, 'text');
+        t.setAttribute('x', node.x + 12);
+        t.setAttribute('y', node.y + 39);
+        t.setAttribute('class', 'node-title');
+        t.textContent = node.title;
+        g.appendChild(t);
+
+        const s = document.createElementNS(ns, 'text');
+        s.setAttribute('x', node.x + 12);
+        s.setAttribute('y', node.y + 56);
+        s.setAttribute('class', 'node-sub');
+        s.textContent = node.sub;
+        g.appendChild(s);
+
+        const select = () => {
+          selectedNodeId = node.id;
+          renderArch(currentArchKey);
+        };
+        g.addEventListener('click', select);
+        g.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select();
+          }
+        });
+        archSvg.appendChild(g);
+      });
+
+      const active = bp.nodes.find(n => n.id === selectedNodeId) || bp.nodes[0];
+      inspKicker.textContent = active.kicker;
+      inspTitle.textContent = active.title;
+      inspDesc.textContent = active.desc;
+      inspSla.textContent = active.sla;
+      inspTags.innerHTML = active.tech.map(t => `<span class="tag">${t}</span>`).join('');
+    }
+
+    archTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        archTabs.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          t.setAttribute('aria-selected', String(t === tab));
+        });
+        selectedNodeId = '';
+        renderArch(tab.dataset.arch);
+      });
+    });
+
+    // Optional deep link ?arch=rag
+    const params = new URLSearchParams(window.location.search);
+    const archParam = params.get('arch');
+    if (archParam && ARCH_BLUEPRINTS[archParam]) {
       archTabs.forEach(t => {
-        t.classList.toggle('active', t === tab);
-        t.setAttribute('aria-selected', String(t === tab));
+        const match = t.dataset.arch === archParam;
+        t.classList.toggle('active', match);
+        t.setAttribute('aria-selected', String(match));
       });
       selectedNodeId = '';
-      renderArch(tab.dataset.arch);
-    });
-  });
-  renderArch('resiliency');
-
-  /* ---------- Interactive DDPM Conceptual Scrubber ---------- */
-  const ddpmCanvas = document.getElementById('ddpm-canvas');
-  const ddpmCtx = ddpmCanvas.getContext('2d');
-  const ddpmSlider = document.getElementById('ddpm-slider');
-  const ddpmPlayBtn = document.getElementById('ddpm-play-btn');
-  const ddpmT = document.getElementById('ddpm-t');
-  const ddpmAlpha = document.getElementById('ddpm-alpha');
-  const ddpmNoise = document.getElementById('ddpm-noise');
-  const ddpmPhase = document.getElementById('ddpm-phase-label');
-
-  const W = ddpmCanvas.width;
-  const H = ddpmCanvas.height;
-  const particles = [];
-  let seed = 4219;
-  function rand() {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-  function gauss() {
-    const u1 = Math.max(1e-6, rand());
-    const u2 = rand();
-    return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-  }
-
-  for (let i = 0; i < 950; i++) {
-    let tx, ty, kind;
-    const rChoice = rand();
-    if (rChoice < 0.45) {
-      const ang = rand() * Math.PI * 2;
-      const rad = 58 + (i % 3) * 28 + gauss() * 1.4;
-      tx = W * 0.5 + Math.cos(ang) * rad;
-      ty = H * 0.5 + Math.sin(ang) * rad;
-      kind = i % 3 === 0 ? 'accent' : 'ink';
-    } else if (rChoice < 0.72) {
-      const ang = rand() * Math.PI * 2;
-      const rad = rand() * 34;
-      tx = W * 0.5 + Math.cos(ang) * rad;
-      ty = H * 0.5 + Math.sin(ang) * rad;
-      kind = 'brass';
+      renderArch(archParam);
     } else {
-      const side = rand() < 0.5 ? -1 : 1;
-      tx = W * 0.5 + side * (145 + rand() * 95);
-      ty = H * 0.5 + (Math.floor(rand() * 7) - 3) * 22 + gauss() * 0.8;
-      kind = 'muted';
+      renderArch('resiliency');
     }
-    particles.push({
-      tx, ty,
-      nx: W * 0.5 + gauss() * (W * 0.25),
-      ny: H * 0.5 + gauss() * (H * 0.29),
-      size: 1.5 + rand() * 1.9,
-      kind
-    });
   }
 
-  function alphaBarCosine(tNorm) {
-    const s = 0.008;
-    const f = Math.cos(((tNorm + s) / (1 + s)) * Math.PI * 0.5);
-    const f0 = Math.cos((s / (1 + s)) * Math.PI * 0.5);
-    return Math.max(0, Math.min(1, (f * f) / (f0 * f0)));
-  }
-
-  function drawDDPM(tVal) {
-    const tNorm = tVal / 1000;
-    const aBar = alphaBarCosine(tNorm);
-    const sigW = Math.sqrt(aBar);
-    const noiW = Math.sqrt(Math.max(0, 1 - aBar));
-
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    ddpmCtx.fillStyle = isDark ? '#15191f' : '#f2f0ea';
-    ddpmCtx.fillRect(0, 0, W, H);
-
-    if (sigW > 0.35) {
-      ddpmCtx.save();
-      ddpmCtx.strokeStyle = isDark ? `rgba(103,182,200,${(sigW - 0.35) * 0.18})` : `rgba(15,76,92,${(sigW - 0.35) * 0.15})`;
-      ddpmCtx.lineWidth = 1;
-      [58, 86, 114].forEach(r => {
-        ddpmCtx.beginPath();
-        ddpmCtx.arc(W * 0.5, H * 0.5, r, 0, Math.PI * 2);
-        ddpmCtx.stroke();
-      });
-      ddpmCtx.restore();
-    }
-
-    const colors = isDark
-      ? { accent: '#67b6c8', brass: '#d5a356', ink: '#efede7', muted: 'rgba(188,194,203,0.45)' }
-      : { accent: '#0f4c5c', brass: '#a16f22', ink: '#12151a', muted: 'rgba(67,74,84,0.4)' };
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const x = p.tx * sigW + p.nx * noiW;
-      const y = p.ty * sigW + p.ny * noiW;
-      ddpmCtx.fillStyle = colors[p.kind];
-      ddpmCtx.globalAlpha = 0.48 + sigW * 0.44;
-      ddpmCtx.beginPath();
-      ddpmCtx.arc(x, y, p.size * (0.85 + (1 - sigW) * 0.25), 0, Math.PI * 2);
-      ddpmCtx.fill();
-    }
-    ddpmCtx.globalAlpha = 1;
-
-    ddpmT.textContent = `${Math.round(tVal)} / 1000`;
-    ddpmAlpha.textContent = sigW.toFixed(2);
-    ddpmNoise.textContent = noiW.toFixed(2);
-
-    if (tVal < 120) ddpmPhase.textContent = 'Clean signal (x₀)';
-    else if (tVal < 480) ddpmPhase.textContent = 'Refining structure';
-    else if (tVal < 820) ddpmPhase.textContent = 'Partial noise (xₜ)';
-    else ddpmPhase.textContent = 'Isotropic noise (xₜ)';
-  }
-
-  let ddpmAnim = null;
-  function playReverseDenoise() {
-    if (ddpmAnim) {
-      cancelAnimationFrame(ddpmAnim);
-      ddpmAnim = null;
-      ddpmPlayBtn.textContent = 'Play Denoise';
-      return;
-    }
-    let current = Number(ddpmSlider.value);
-    if (current < 80) current = 1000;
-    ddpmPlayBtn.textContent = 'Pause';
-    function step() {
-      current = Math.max(0, current - 8);
-      ddpmSlider.value = String(current);
-      drawDDPM(current);
-      if (current > 0) ddpmAnim = requestAnimationFrame(step);
-      else { ddpmAnim = null; ddpmPlayBtn.textContent = 'Play Denoise'; }
-    }
-    ddpmAnim = requestAnimationFrame(step);
-  }
-
-  ddpmSlider.addEventListener('input', () => {
-    if (ddpmAnim) { cancelAnimationFrame(ddpmAnim); ddpmAnim = null; ddpmPlayBtn.textContent = 'Play Denoise'; }
-    drawDDPM(Number(ddpmSlider.value));
-  });
-  ddpmPlayBtn.addEventListener('click', playReverseDenoise);
-  drawDDPM(Number(ddpmSlider.value));
-
-  /* ---------- Interactive Stack Cross-Reference ---------- */
+  /* ---------- Interactive Stack Cross-Reference (work.html) ---------- */
   const stackChips = document.querySelectorAll('.stack-chip');
   const stackDetailText = document.getElementById('stack-detail-text');
   const stackDetailLinks = document.getElementById('stack-detail-links');
+  if (stackChips.length && stackDetailText && stackDetailLinks) {
+    function selectTech(tech) {
+      const info = STACK_MAP[tech];
+      if (!info) return;
+      stackChips.forEach(c => c.classList.toggle('active', c.dataset.tech === tech));
+      stackDetailText.innerHTML = `<strong>${tech}:</strong> ${info.note}`;
+      stackDetailLinks.innerHTML = '';
 
-  function selectTech(tech) {
-    const info = STACK_MAP[tech];
-    if (!info) return;
-    stackChips.forEach(c => c.classList.toggle('active', c.dataset.tech === tech));
-    stackDetailText.innerHTML = `<strong>${tech}:</strong> ${info.note}`;
-    stackDetailLinks.innerHTML = '';
-
-    info.projects.forEach(pid => {
-      const proj = PROJECTS.find(p => p.id === pid);
-      if (!proj) return;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'btn btn-secondary btn-sm';
-      b.textContent = proj.title.split('—')[0].trim() + ' →';
-      b.addEventListener('click', () => openProject(pid));
-      stackDetailLinks.appendChild(b);
-    });
-    if (info.external) {
-      const a = document.createElement('a');
-      a.href = info.external.href;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.className = 'btn btn-primary btn-sm';
-      a.textContent = info.external.label;
-      stackDetailLinks.appendChild(a);
+      info.projects.forEach(pid => {
+        const proj = PROJECTS.find(p => p.id === pid);
+        if (!proj) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-secondary btn-sm';
+        b.textContent = proj.title.split('—')[0].trim() + ' →';
+        b.addEventListener('click', () => openProject(pid));
+        stackDetailLinks.appendChild(b);
+      });
+      if (info.external) {
+        const a = document.createElement('a');
+        a.href = info.external.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'btn btn-primary btn-sm';
+        a.textContent = info.external.label;
+        stackDetailLinks.appendChild(a);
+      }
     }
+    stackChips.forEach(c => c.addEventListener('click', () => selectTech(c.dataset.tech)));
+    selectTech('Apache Kafka');
   }
-  stackChips.forEach(c => c.addEventListener('click', () => selectTech(c.dataset.tech)));
-  selectTech('Apache Kafka');
 
-  /* ---------- Contact Intent Composer ---------- */
+  /* ---------- Interactive DDPM Conceptual Scrubber (ai.html) ---------- */
+  const ddpmCanvas = document.getElementById('ddpm-canvas');
+  if (ddpmCanvas) {
+    const ddpmCtx = ddpmCanvas.getContext('2d');
+    const ddpmSlider = document.getElementById('ddpm-slider');
+    const ddpmPlayBtn = document.getElementById('ddpm-play-btn');
+    const ddpmT = document.getElementById('ddpm-t');
+    const ddpmAlpha = document.getElementById('ddpm-alpha');
+    const ddpmNoise = document.getElementById('ddpm-noise');
+    const ddpmPhase = document.getElementById('ddpm-phase-label');
+
+    const W = ddpmCanvas.width;
+    const H = ddpmCanvas.height;
+    const particles = [];
+    let seed = 4219;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    function gauss() {
+      const u1 = Math.max(1e-6, rand());
+      const u2 = rand();
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
+
+    for (let i = 0; i < 950; i++) {
+      let tx, ty, kind;
+      const rChoice = rand();
+      if (rChoice < 0.45) {
+        const ang = rand() * Math.PI * 2;
+        const rad = 58 + (i % 3) * 28 + gauss() * 1.4;
+        tx = W * 0.5 + Math.cos(ang) * rad;
+        ty = H * 0.5 + Math.sin(ang) * rad;
+        kind = i % 3 === 0 ? 'accent' : 'ink';
+      } else if (rChoice < 0.72) {
+        const ang = rand() * Math.PI * 2;
+        const rad = rand() * 34;
+        tx = W * 0.5 + Math.cos(ang) * rad;
+        ty = H * 0.5 + Math.sin(ang) * rad;
+        kind = 'brass';
+      } else {
+        const side = rand() < 0.5 ? -1 : 1;
+        tx = W * 0.5 + side * (145 + rand() * 95);
+        ty = H * 0.5 + (Math.floor(rand() * 7) - 3) * 22 + gauss() * 0.8;
+        kind = 'muted';
+      }
+      particles.push({
+        tx, ty,
+        nx: W * 0.5 + gauss() * (W * 0.25),
+        ny: H * 0.5 + gauss() * (H * 0.29),
+        size: 1.5 + rand() * 1.9,
+        kind
+      });
+    }
+
+    function alphaBarCosine(tNorm) {
+      const s = 0.008;
+      const f = Math.cos(((tNorm + s) / (1 + s)) * Math.PI * 0.5);
+      const f0 = Math.cos((s / (1 + s)) * Math.PI * 0.5);
+      return Math.max(0, Math.min(1, (f * f) / (f0 * f0)));
+    }
+
+    function drawDDPM(tVal) {
+      const tNorm = tVal / 1000;
+      const aBar = alphaBarCosine(tNorm);
+      const sigW = Math.sqrt(aBar);
+      const noiW = Math.sqrt(Math.max(0, 1 - aBar));
+
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ddpmCtx.fillStyle = isDark ? '#15191f' : '#f2f0ea';
+      ddpmCtx.fillRect(0, 0, W, H);
+
+      if (sigW > 0.35) {
+        ddpmCtx.save();
+        ddpmCtx.strokeStyle = isDark ? `rgba(103,182,200,${(sigW - 0.35) * 0.18})` : `rgba(15,76,92,${(sigW - 0.35) * 0.15})`;
+        ddpmCtx.lineWidth = 1;
+        [58, 86, 114].forEach(r => {
+          ddpmCtx.beginPath();
+          ddpmCtx.arc(W * 0.5, H * 0.5, r, 0, Math.PI * 2);
+          ddpmCtx.stroke();
+        });
+        ddpmCtx.restore();
+      }
+
+      const colors = isDark
+        ? { accent: '#67b6c8', brass: '#d5a356', ink: '#efede7', muted: 'rgba(188,194,203,0.45)' }
+        : { accent: '#0f4c5c', brass: '#a16f22', ink: '#12151a', muted: 'rgba(67,74,84,0.4)' };
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const x = p.tx * sigW + p.nx * noiW;
+        const y = p.ty * sigW + p.ny * noiW;
+        ddpmCtx.fillStyle = colors[p.kind];
+        ddpmCtx.globalAlpha = 0.48 + sigW * 0.44;
+        ddpmCtx.beginPath();
+        ddpmCtx.arc(x, y, p.size * (0.85 + (1 - sigW) * 0.25), 0, Math.PI * 2);
+        ddpmCtx.fill();
+      }
+      ddpmCtx.globalAlpha = 1;
+
+      ddpmT.textContent = `${Math.round(tVal)} / 1000`;
+      ddpmAlpha.textContent = sigW.toFixed(2);
+      ddpmNoise.textContent = noiW.toFixed(2);
+
+      if (tVal < 120) ddpmPhase.textContent = 'Clean signal (x₀)';
+      else if (tVal < 480) ddpmPhase.textContent = 'Refining structure';
+      else if (tVal < 820) ddpmPhase.textContent = 'Partial noise (xₜ)';
+      else ddpmPhase.textContent = 'Isotropic noise (xₜ)';
+    }
+
+    drawDDPMRef = () => drawDDPM(Number(ddpmSlider.value));
+
+    let ddpmAnim = null;
+    function playReverseDenoise() {
+      if (ddpmAnim) {
+        cancelAnimationFrame(ddpmAnim);
+        ddpmAnim = null;
+        ddpmPlayBtn.textContent = 'Play Denoise';
+        return;
+      }
+      let current = Number(ddpmSlider.value);
+      if (current < 80) current = 1000;
+      ddpmPlayBtn.textContent = 'Pause';
+      function step() {
+        current = Math.max(0, current - 8);
+        ddpmSlider.value = String(current);
+        drawDDPM(current);
+        if (current > 0) ddpmAnim = requestAnimationFrame(step);
+        else { ddpmAnim = null; ddpmPlayBtn.textContent = 'Play Denoise'; }
+      }
+      ddpmAnim = requestAnimationFrame(step);
+    }
+
+    ddpmSlider.addEventListener('input', () => {
+      if (ddpmAnim) { cancelAnimationFrame(ddpmAnim); ddpmAnim = null; ddpmPlayBtn.textContent = 'Play Denoise'; }
+      drawDDPM(Number(ddpmSlider.value));
+    });
+    ddpmPlayBtn.addEventListener('click', playReverseDenoise);
+    drawDDPM(Number(ddpmSlider.value));
+  }
+
+  /* ---------- Contact Intent Composer (experience.html) ---------- */
   const intentTabs = document.querySelectorAll('.intent-tab');
   const intentSubject = document.getElementById('intent-subject');
   const intentBody = document.getElementById('intent-body');
   const intentMailto = document.getElementById('intent-mailto');
   const intentCopyDraft = document.getElementById('intent-copy-draft');
-  let activeIntent = 'role';
-
-  function selectIntent(key) {
-    activeIntent = key;
-    const d = INTENTS[key];
-    intentTabs.forEach(t => {
-      t.classList.toggle('active', t.dataset.intent === key);
-      t.setAttribute('aria-selected', String(t.dataset.intent === key));
-    });
-    intentSubject.textContent = 'Subject: ' + d.subject;
-    intentBody.textContent = d.body.replace(/\n\n/g, ' ');
-    intentMailto.href = `mailto:${EMAIL}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+  if (intentTabs.length && intentSubject && intentBody && intentMailto) {
+    let activeIntent = 'role';
+    function selectIntent(key) {
+      activeIntent = key;
+      const d = INTENTS[key];
+      intentTabs.forEach(t => {
+        t.classList.toggle('active', t.dataset.intent === key);
+        t.setAttribute('aria-selected', String(t.dataset.intent === key));
+      });
+      intentSubject.textContent = 'Subject: ' + d.subject;
+      intentBody.textContent = d.body.replace(/\n\n/g, ' ');
+      intentMailto.href = `mailto:${EMAIL}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+    }
+    intentTabs.forEach(t => t.addEventListener('click', () => selectIntent(t.dataset.intent)));
+    if (intentCopyDraft) {
+      intentCopyDraft.addEventListener('click', () => {
+        const d = INTENTS[activeIntent];
+        copyText(`To: ${EMAIL}\nSubject: ${d.subject}\n\n${d.body}`, 'Email draft copied to clipboard');
+      });
+    }
+    selectIntent('role');
   }
-  intentTabs.forEach(t => t.addEventListener('click', () => selectIntent(t.dataset.intent)));
-  intentCopyDraft.addEventListener('click', () => {
-    const d = INTENTS[activeIntent];
-    copyText(`To: ${EMAIL}\nSubject: ${d.subject}\n\n${d.body}`, 'Email draft copied to clipboard');
-  });
-  selectIntent('role');
 
-  /* ---------- Command Palette (Cmd+K / Ctrl+K / /) ---------- */
+  /* ---------- Command Palette (All Pages) ---------- */
   const cmdPalette = document.getElementById('cmd-palette');
   const cmdInput = document.getElementById('cmd-input');
   const cmdList = document.getElementById('cmd-list');
   const cmdOpenBtn = document.getElementById('cmd-open-btn');
 
-  const COMMANDS = [
-    { label: 'Global Active-Active Data Resiliency (7 DCs)', type: 'Case Study', run: () => openProject('global-resiliency') },
-    { label: 'Clearing-to-Auth Matching (Java 25 / YugabyteDB)', type: 'Case Study', run: () => openProject('clearing-auth') },
-    { label: 'Internal AI Knowledge Base Platform (500+ devs)', type: 'Case Study', run: () => openProject('ai-knowledge-base') },
-    { label: 'Global CPnS Migration (Apache Spark)', type: 'Case Study', run: () => openProject('global-migration') },
-    { label: 'India Disputes Resolution System (RBI)', type: 'Case Study', run: () => openProject('india-localization') },
-    { label: 'Real-Time Daily Transaction Limits (Cassandra)', type: 'Case Study', run: () => openProject('daily-limits') },
-    { label: 'Architecture Blueprint: Hybrid RAG Engine', type: 'Blueprint', run: () => { location.hash = '#architecture'; document.getElementById('arch-tab-rag').click(); } },
-    { label: 'Experience & Education (Promoted 3× in 5 yrs)', type: 'Section', run: () => { location.hash = '#experience'; } },
-    { label: 'Applied AI & DDPM Lab (Play Denoise)', type: 'Demo', run: () => { location.hash = '#ai'; ddpmSlider.value = '1000'; playReverseDenoise(); } },
-    { label: 'Copy Email (' + EMAIL + ')', type: 'Action', run: () => copyText(EMAIL, 'Email copied: ' + EMAIL) },
-    { label: 'Download Resume (AnshumanUpadhyayResume.pdf)', type: 'Action', run: () => window.open(RESUME_URL, '_blank', 'noopener') },
-    { label: 'Open LinkedIn (linkedin.com/in/esihsi)', type: 'Link', run: () => window.open('https://linkedin.com/in/esihsi', '_blank', 'noopener') },
-    { label: 'Open colab-ML on GitHub', type: 'Link', run: () => window.open('https://github.com/esihsi/colab-ML', '_blank', 'noopener') },
-    { label: 'Toggle Light / Dark Theme', type: 'Action', run: toggleTheme }
-  ];
+  if (cmdPalette && cmdInput && cmdList && cmdOpenBtn) {
+    const COMMANDS = [
+      { label: 'Home — Personal Intro', type: 'Page', run: () => { window.location.href = './index.html'; } },
+      { label: 'Work & Architecture (6 Systems)', type: 'Page', run: () => { window.location.href = './work.html'; } },
+      { label: 'Experience & Education', type: 'Page', run: () => { window.location.href = './experience.html'; } },
+      { label: 'AI Lab (Hybrid RAG & DDPM Demo)', type: 'Page', run: () => { window.location.href = './ai.html'; } },
+      { label: 'Comments / Guestbook (Giscus)', type: 'Page', run: () => { window.location.href = './comments.html'; } },
+      { label: 'Global Active-Active Data Resiliency (7 DCs)', type: 'Case Study', run: () => openProject('global-resiliency') },
+      { label: 'Clearing-to-Auth Matching (Java 25 / YugabyteDB)', type: 'Case Study', run: () => openProject('clearing-auth') },
+      { label: 'Internal AI Knowledge Base Platform (500+ devs)', type: 'Case Study', run: () => openProject('ai-knowledge-base') },
+      { label: 'Global CPnS Migration (Apache Spark)', type: 'Case Study', run: () => openProject('global-migration') },
+      { label: 'India Disputes Resolution System (RBI)', type: 'Case Study', run: () => openProject('india-localization') },
+      { label: 'Real-Time Daily Transaction Limits (Cassandra)', type: 'Case Study', run: () => openProject('daily-limits') },
+      { label: 'Copy Email (' + EMAIL + ')', type: 'Action', run: () => copyText(EMAIL, 'Email copied: ' + EMAIL) },
+      { label: 'Open Twitter / X (@esihsi)', type: 'Link', run: () => window.open(TWITTER_URL, '_blank', 'noopener') },
+      { label: 'Open LinkedIn (linkedin.com/in/esihsi)', type: 'Link', run: () => window.open(LINKEDIN_URL, '_blank', 'noopener') },
+      { label: 'Open GitHub (github.com/esihsi)', type: 'Link', run: () => window.open(GITHUB_URL, '_blank', 'noopener') },
+      { label: 'Download Resume (PDF)', type: 'Action', run: () => window.open(RESUME_URL, '_blank', 'noopener') },
+      { label: 'Toggle Light / Dark Theme', type: 'Action', run: toggleTheme }
+    ];
 
-  let cmdMatches = [];
-  let cmdSelected = 0;
+    let cmdMatches = [];
+    let cmdSelected = 0;
 
-  function renderCmdList(query) {
-    const q = query.trim().toLowerCase();
-    cmdMatches = COMMANDS.filter(c => !q || c.label.toLowerCase().includes(q) || c.type.toLowerCase().includes(q));
-    cmdSelected = 0;
-    if (!cmdMatches.length) {
-      cmdList.innerHTML = '<div class="cmd-empty">No matching actions found.</div>';
-      return;
+    function renderCmdList(query) {
+      const q = query.trim().toLowerCase();
+      cmdMatches = COMMANDS.filter(c => !q || c.label.toLowerCase().includes(q) || c.type.toLowerCase().includes(q));
+      cmdSelected = 0;
+      if (!cmdMatches.length) {
+        cmdList.innerHTML = '<div class="cmd-empty">No matching actions found.</div>';
+        return;
+      }
+      cmdList.innerHTML = '';
+      cmdMatches.forEach((cmd, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item' + (idx === 0 ? ' selected' : '');
+        btn.innerHTML = `<span>${cmd.label}</span><span class="cmd-type">${cmd.type}</span>`;
+        btn.addEventListener('click', () => { closeCmd(); cmd.run(); });
+        cmdList.appendChild(btn);
+      });
     }
-    cmdList.innerHTML = '';
-    cmdMatches.forEach((cmd, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cmd-item' + (idx === 0 ? ' selected' : '');
-      btn.innerHTML = `<span>${cmd.label}</span><span class="cmd-type">${cmd.type}</span>`;
-      btn.addEventListener('click', () => { closeCmd(); cmd.run(); });
-      cmdList.appendChild(btn);
+
+    function openCmd() {
+      cmdPalette.classList.add('open');
+      cmdPalette.setAttribute('aria-hidden', 'false');
+      cmdInput.value = '';
+      renderCmdList('');
+      setTimeout(() => cmdInput.focus(), 20);
+    }
+    function closeCmd() {
+      cmdPalette.classList.remove('open');
+      cmdPalette.setAttribute('aria-hidden', 'true');
+    }
+
+    cmdOpenBtn.addEventListener('click', openCmd);
+    cmdPalette.addEventListener('click', e => { if (e.target === cmdPalette) closeCmd(); });
+    cmdInput.addEventListener('input', () => renderCmdList(cmdInput.value));
+    cmdInput.addEventListener('keydown', e => {
+      const items = cmdList.querySelectorAll('.cmd-item');
+      if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        cmdSelected = (cmdSelected + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle('selected', i === cmdSelected));
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        cmdSelected = (cmdSelected - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('selected', i === cmdSelected));
+      } else if (e.key === 'Enter' && cmdMatches[cmdSelected]) {
+        e.preventDefault();
+        const target = cmdMatches[cmdSelected];
+        closeCmd();
+        target.run();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdPalette.classList.contains('open')) closeCmd();
+        else openCmd();
+      } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !(drawer && drawer.classList.contains('open'))) {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === 'Escape') {
+        if (cmdPalette.classList.contains('open')) closeCmd();
+        else if (drawer && drawer.classList.contains('open')) closeDrawer();
+        else if (mobileNav && mobileNav.classList.contains('open')) {
+          mobileNav.classList.remove('open');
+          if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
     });
   }
-
-  function openCmd() {
-    cmdPalette.classList.add('open');
-    cmdPalette.setAttribute('aria-hidden', 'false');
-    cmdInput.value = '';
-    renderCmdList('');
-    setTimeout(() => cmdInput.focus(), 20);
-  }
-  function closeCmd() {
-    cmdPalette.classList.remove('open');
-    cmdPalette.setAttribute('aria-hidden', 'true');
-  }
-
-  cmdOpenBtn.addEventListener('click', openCmd);
-  cmdPalette.addEventListener('click', e => { if (e.target === cmdPalette) closeCmd(); });
-  cmdInput.addEventListener('input', () => renderCmdList(cmdInput.value));
-  cmdInput.addEventListener('keydown', e => {
-    const items = cmdList.querySelectorAll('.cmd-item');
-    if (e.key === 'ArrowDown' && items.length) {
-      e.preventDefault();
-      cmdSelected = (cmdSelected + 1) % items.length;
-      items.forEach((el, i) => el.classList.toggle('selected', i === cmdSelected));
-    } else if (e.key === 'ArrowUp' && items.length) {
-      e.preventDefault();
-      cmdSelected = (cmdSelected - 1 + items.length) % items.length;
-      items.forEach((el, i) => el.classList.toggle('selected', i === cmdSelected));
-    } else if (e.key === 'Enter' && cmdMatches[cmdSelected]) {
-      e.preventDefault();
-      const target = cmdMatches[cmdSelected];
-      closeCmd();
-      target.run();
-    }
-  });
-
-  document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdPalette.classList.contains('open')) closeCmd();
-      else openCmd();
-    } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !drawer.classList.contains('open')) {
-      e.preventDefault();
-      openCmd();
-    } else if (e.key === 'Escape') {
-      if (cmdPalette.classList.contains('open')) closeCmd();
-      else if (drawer.classList.contains('open')) closeDrawer();
-      else if (mobileNav.classList.contains('open')) {
-        mobileNav.classList.remove('open');
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      }
-    }
-  });
 })();
