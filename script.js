@@ -7,7 +7,7 @@
   'use strict';
 
   const EMAIL = 'anshumanupadhyay1@gmail.com';
-  const TWITTER_URL = 'https://x.com/esihsi';
+  const TWITTER_URL = 'https://x.com/humourbot';
   const LINKEDIN_URL = 'https://linkedin.com/in/esihsi';
   const GITHUB_URL = 'https://github.com/esihsi';
   const COLAB_URL = 'https://github.com/esihsi/colab-ML';
@@ -905,7 +905,7 @@
       { label: 'India Disputes Resolution System (RBI)', type: 'Case Study', run: () => openProject('india-localization') },
       { label: 'Real-Time Daily Transaction Limits (Cassandra)', type: 'Case Study', run: () => openProject('daily-limits') },
       { label: 'Copy Email (' + EMAIL + ')', type: 'Action', run: () => copyText(EMAIL, 'Email copied: ' + EMAIL) },
-      { label: 'Open Twitter / X (@esihsi)', type: 'Link', run: () => window.open(TWITTER_URL, '_blank', 'noopener') },
+      { label: 'Open Twitter / X (@humourbot)', type: 'Link', run: () => window.open(TWITTER_URL, '_blank', 'noopener') },
       { label: 'Open LinkedIn (linkedin.com/in/esihsi)', type: 'Link', run: () => window.open(LINKEDIN_URL, '_blank', 'noopener') },
       { label: 'Open GitHub (github.com/esihsi)', type: 'Link', run: () => window.open(GITHUB_URL, '_blank', 'noopener') },
       { label: 'Download Resume (PDF)', type: 'Action', run: () => window.open(RESUME_URL, '_blank', 'noopener') },
