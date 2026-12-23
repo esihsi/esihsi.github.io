@@ -275,18 +275,69 @@
   /* ---------- Helpers ---------- */
   const toastEl = document.getElementById('toast');
   let toastTimer;
-  function showToast(msg) {
+  let toastHovered = false;
+  if (toastEl) {
+    toastEl.addEventListener('mouseenter', () => { toastHovered = true; clearTimeout(toastTimer); });
+    toastEl.addEventListener('mouseleave', () => {
+      toastHovered = false;
+      if (toastEl.classList.contains('show')) {
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+      }
+    });
+  }
+
+  function showToast(msg, duration = 2200) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    if (!toastHovered) toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+  }
+
+  function showEmailToast(mailtoHref, copied) {
+    if (!toastEl) return;
+    const raw = mailtoHref.replace(/^mailto:/i, '');
+    const qIdx = raw.indexOf('?');
+    const addr = decodeURIComponent(qIdx >= 0 ? raw.slice(0, qIdx) : raw) || EMAIL;
+    const params = new URLSearchParams(qIdx >= 0 ? raw.slice(qIdx + 1) : '');
+    const gmailParams = new URLSearchParams({ view: 'cm', fs: '1', to: addr });
+    if (params.get('subject')) gmailParams.set('su', params.get('subject'));
+    if (params.get('body')) gmailParams.set('body', params.get('body'));
+    const gmailUrl = 'https://mail.google.com/mail/?' + gmailParams.toString();
+
+    toastEl.innerHTML = '';
+    const label = document.createElement('span');
+    label.textContent = (copied ? 'Copied: ' : 'Email: ') + addr;
+    const actions = document.createElement('span');
+    actions.className = 'toast-actions';
+
+    const gmailLink = document.createElement('a');
+    gmailLink.className = 'toast-link';
+    gmailLink.href = gmailUrl;
+    gmailLink.target = '_blank';
+    gmailLink.rel = 'noopener';
+    gmailLink.textContent = 'Open Gmail ↗';
+
+    const mailAppLink = document.createElement('a');
+    mailAppLink.className = 'toast-link';
+    mailAppLink.href = mailtoHref;
+    mailAppLink.textContent = 'Mail app';
+
+    actions.appendChild(gmailLink);
+    actions.appendChild(mailAppLink);
+    toastEl.appendChild(label);
+    toastEl.appendChild(actions);
+
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    if (!toastHovered) toastTimer = setTimeout(() => toastEl.classList.remove('show'), 6000);
   }
 
   async function copyText(text, successMsg) {
     try {
       await navigator.clipboard.writeText(text);
       showToast(successMsg);
+      return true;
     } catch {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -297,11 +348,36 @@
       try {
         document.execCommand('copy');
         showToast(successMsg);
+        document.body.removeChild(ta);
+        return true;
       } catch {
+        document.body.removeChild(ta);
         showToast('Copy manually: ' + text);
+        return false;
       }
+    }
+  }
+
+  async function handleEmailClick(e, mailtoHref) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const raw = mailtoHref.replace(/^mailto:/i, '');
+    const addr = decodeURIComponent(raw.split('?')[0]) || EMAIL;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(addr);
+      copied = true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = addr;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { copied = document.execCommand('copy'); } catch {}
       document.body.removeChild(ta);
     }
+    showEmailToast(mailtoHref, copied);
   }
 
   /* ---------- Giscus Theme Sync (comments.html) ---------- */
@@ -388,9 +464,14 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Copy Email & Back-to-Top ---------- */
+  /* ---------- Copy Email, Smart Mailto & Back-to-Top ---------- */
   document.querySelectorAll('[data-copy-email]').forEach(btn => {
     btn.addEventListener('click', () => copyText(EMAIL, 'Email copied: ' + EMAIL));
+  });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="mailto:"]');
+    if (!link || (toastEl && toastEl.contains(link))) return;
+    handleEmailClick(e, link.getAttribute('href'));
   });
   const backToTop = document.getElementById('back-to-top');
   if (backToTop) {
