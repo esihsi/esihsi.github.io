@@ -865,12 +865,12 @@
       const noiW = Math.sqrt(Math.max(0, 1 - aBar));
 
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      ddpmCtx.fillStyle = isDark ? '#15191f' : '#f2f0ea';
+      ddpmCtx.fillStyle = isDark ? '#0f151b' : '#f8fafc';
       ddpmCtx.fillRect(0, 0, W, H);
 
       if (sigW > 0.35) {
         ddpmCtx.save();
-        ddpmCtx.strokeStyle = isDark ? `rgba(103,182,200,${(sigW - 0.35) * 0.18})` : `rgba(15,76,92,${(sigW - 0.35) * 0.15})`;
+        ddpmCtx.strokeStyle = isDark ? `rgba(45,212,191,${(sigW - 0.35) * 0.18})` : `rgba(15,118,110,${(sigW - 0.35) * 0.15})`;
         ddpmCtx.lineWidth = 1;
         [58, 86, 114].forEach(r => {
           ddpmCtx.beginPath();
@@ -881,8 +881,8 @@
       }
 
       const colors = isDark
-        ? { accent: '#67b6c8', brass: '#d5a356', ink: '#efede7', muted: 'rgba(188,194,203,0.45)' }
-        : { accent: '#0f4c5c', brass: '#a16f22', ink: '#12151a', muted: 'rgba(67,74,84,0.4)' };
+        ? { accent: '#2dd4bf', brass: '#5eead4', ink: '#f1f5f9', muted: 'rgba(184,196,208,0.45)' }
+        : { accent: '#0f766e', brass: '#14b8a6', ink: '#0f172a', muted: 'rgba(71,85,105,0.4)' };
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
