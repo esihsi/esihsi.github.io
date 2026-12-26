@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitors — Anshuman Upadhyay</title>
+  <meta name="description" content="Public anonymous map and list of countries and cities where people have viewed esihsi.github.io. Aggregated counts only — no personal data stored.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="https://esihsi.github.io/visitors.html">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('au-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="Anshuman Upadhyay home">
+        <span class="brand-mark" aria-hidden="true">AU</span>
+        <span>Anshuman Upadhyay</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Home</a>
+        <a href="./work.html">Work</a>
+        <a href="./experience.html">Experience</a>
+        <a href="./ai.html">AI Lab</a>
+        <a href="./comments.html">Comments</a>
+        <a href="./visitors.html" class="active" aria-current="page">Visitors</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-trigger" id="cmd-open-btn" aria-label="Quick search and jump">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span class="cmd-label">Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
+        <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-resume-nav">
+          Resume
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="./index.html">Home</a>
+    <a href="./work.html">Work &amp; Architecture</a>
+    <a href="./experience.html">Experience &amp; Education</a>
+    <a href="./ai.html">AI Lab</a>
+    <a href="./comments.html">Comments</a>
+    <a href="./visitors.html">Visitors</a>
+    <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener" class="btn btn-primary mobile-resume">Download Resume (PDF)</a>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Public Visitor Map</span>
+        <h1>Where people viewed this site.</h1>
+        <p class="section-subtitle">
+          Anonymous, aggregated public counts by country and city. No raw IP addresses, cookies, or personal identifiers are stored.
+        </p>
+
+        <div class="metrics-strip visitors-metrics" aria-label="Visitor summary">
+          <div class="metric-cell">
+            <span class="metric-value tabular" id="vis-total">—</span>
+            <span class="metric-label">Total views</span>
+            <span class="metric-sub" id="vis-updated">Awaiting live data</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value tabular" id="vis-countries">—</span>
+            <span class="metric-label">Countries</span>
+            <span class="metric-sub">Unique countries seen</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value tabular" id="vis-cities">—</span>
+            <span class="metric-label">Cities</span>
+            <span class="metric-sub">Aggregated city buckets</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <!-- Minimal World Map Card -->
+        <div class="visitors-map-card">
+          <div class="visitors-map-head">
+            <span class="mono-label">World distribution</span>
+            <span class="mono-status" id="vis-status">Not connected</span>
+          </div>
+
+          <div class="visitors-map-wrap" id="visitors-map-wrap">
+            <svg id="world-map-svg" class="world-map-svg" viewBox="0 0 1000 394" role="img" aria-label="Minimal world map showing public visitor locations"></svg>
+            <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
+          </div>
+
+          <div class="visitors-setup-banner" id="vis-setup-banner" hidden>
+            <strong>Live tracking isn't connected yet.</strong>
+            <span>
+              Connect a lightweight backend (Google Cloud Firestore + Cloud Run or the included <code>backend/visitors-worker.js</code> Cloudflare Worker) and set <code>VISITORS_API_URL</code> in <code>script.js</code> to display real public visitor locations.
+            </span>
+          </div>
+        </div>
+
+        <!-- Ranked Locations List -->
+        <div class="visitors-list-section">
+          <div class="visitors-list-head">
+            <h2 class="visitors-list-title">Top locations</h2>
+            <div class="filter-bar" role="tablist" aria-label="Group locations">
+              <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-vis-mode="cities" id="vis-mode-cities">Cities</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-vis-mode="countries" id="vis-mode-countries">Countries</button>
+            </div>
+          </div>
+
+          <div class="visitors-table-card">
+            <table class="visitors-table" id="visitors-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-rank">#</th>
+                  <th scope="col" id="vis-col-name">City, Country</th>
+                  <th scope="col" class="col-bar">Share</th>
+                  <th scope="col" class="col-num">Views</th>
+                </tr>
+              </thead>
+              <tbody id="visitors-tbody">
+                <tr>
+                  <td colspan="4" class="visitors-empty">Loading locations…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="visitors-privacy">
+            Privacy note: counts are aggregated per city and country only. Raw IP addresses are discarded immediately after lookup and never persisted.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Anshuman Upadhyay</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./work.html">Work</a>
+        <a href="./experience.html">Experience</a>
+        <a href="./ai.html">AI Lab</a>
+        <a href="./comments.html">Comments</a>
+        <a href="https://x.com/humourbot" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://linkedin.com/in/esihsi" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Quick navigation" aria-hidden="true">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-muted)">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to a page, system, or action…" autocomplete="off">
+        <kbd style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);border:1px solid var(--border);padding:2px 6px;border-radius:4px;">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>
