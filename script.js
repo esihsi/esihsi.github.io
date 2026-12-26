@@ -978,6 +978,7 @@
       { label: 'Work & Architecture (6 Systems)', type: 'Page', run: () => { window.location.href = './work.html'; } },
       { label: 'Experience & Education', type: 'Page', run: () => { window.location.href = './experience.html'; } },
       { label: 'AI Lab (Hybrid RAG & DDPM Demo)', type: 'Page', run: () => { window.location.href = './ai.html'; } },
+      { label: 'VaniStream — Expressive TTS Runtime (Sarvam Hackathon)', type: 'Page', run: () => { window.location.href = './vanistream.html'; } },
       { label: 'Comments / Guestbook (Giscus)', type: 'Page', run: () => { window.location.href = './comments.html'; } },
       { label: 'Global Active-Active Data Resiliency (7 DCs)', type: 'Case Study', run: () => openProject('global-resiliency') },
       { label: 'Clearing-to-Auth Matching (Java 25 / YugabyteDB)', type: 'Case Study', run: () => openProject('clearing-auth') },
