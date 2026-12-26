@@ -12,6 +12,8 @@
   const GITHUB_URL = 'https://github.com/esihsi';
   const COLAB_URL = 'https://github.com/esihsi/colab-ML';
   const RESUME_URL = './AnshumanUpadhyayResume.pdf';
+  // Set to your live visitor collector endpoint (e.g. Cloudflare Worker or Cloud Run URL)
+  const VISITORS_API_URL = '';
 
   /* ---------- Verified Production Case Study Data (AnshumanUpadhyayResume.pdf) ---------- */
   const PROJECTS = [
@@ -980,6 +982,7 @@
       { label: 'AI Lab (Hybrid RAG & DDPM Demo)', type: 'Page', run: () => { window.location.href = './ai.html'; } },
       { label: 'VaniStream — Expressive TTS Runtime (Sarvam Hackathon)', type: 'Page', run: () => { window.location.href = './vanistream.html'; } },
       { label: 'Comments / Guestbook (Giscus)', type: 'Page', run: () => { window.location.href = './comments.html'; } },
+      { label: 'Visitors — Public World Map', type: 'Page', run: () => { window.location.href = './visitors.html'; } },
       { label: 'Global Active-Active Data Resiliency (7 DCs)', type: 'Case Study', run: () => openProject('global-resiliency') },
       { label: 'Clearing-to-Auth Matching (Java 25 / YugabyteDB)', type: 'Case Study', run: () => openProject('clearing-auth') },
       { label: 'Internal AI Knowledge Base Platform (500+ devs)', type: 'Case Study', run: () => openProject('ai-knowledge-base') },
@@ -1067,4 +1070,258 @@
       }
     });
   }
+
+  /* ---------- Anonymous Public Visitor Locations (visitors.html) ---------- */
+  function recordSessionVisit() {
+    if (!VISITORS_API_URL) return;
+    try {
+      if (sessionStorage.getItem('au-visit-recorded')) return;
+      sessionStorage.setItem('au-visit-recorded', '1');
+    } catch {}
+    fetch(VISITORS_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: window.location.pathname }),
+      keepalive: true
+    }).catch(() => {});
+  }
+
+  const worldMapSvg = document.getElementById('world-map-svg');
+  if (worldMapSvg) {
+    const mapWrap = document.getElementById('visitors-map-wrap');
+    const tooltip = document.getElementById('map-tooltip');
+    const statusEl = document.getElementById('vis-status');
+    const bannerEl = document.getElementById('vis-setup-banner');
+    const totalEl = document.getElementById('vis-total');
+    const countriesEl = document.getElementById('vis-countries');
+    const citiesEl = document.getElementById('vis-cities');
+    const updatedEl = document.getElementById('vis-updated');
+    const tbody = document.getElementById('visitors-tbody');
+    const colName = document.getElementById('vis-col-name');
+    const modeTabs = document.querySelectorAll('[data-vis-mode]');
+
+    let mapMeta = null;
+    let rawLocations = [];
+    let activeKey = null;
+    let viewMode = 'cities';
+
+    function escHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function countryName(code) {
+      try {
+        if (Intl && Intl.DisplayNames && code && code.length === 2) {
+          return new Intl.DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase()) || code;
+        }
+      } catch {}
+      return code || 'Unknown';
+    }
+
+    function drawBaseMap(meta) {
+      const ns = 'http://www.w3.org/2000/svg';
+      worldMapSvg.setAttribute('viewBox', `0 0 ${meta.width} ${meta.height}`);
+      worldMapSvg.innerHTML = '';
+
+      // Subtle latitude reference hairlines (equator & tropics)
+      [66.5, 23.5, 0, -23.5].forEach(lat => {
+        const y = (meta.latMax - lat) * (meta.height / (meta.latMax - meta.latMin));
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', '0');
+        line.setAttribute('x2', String(meta.width));
+        line.setAttribute('y1', y.toFixed(1));
+        line.setAttribute('y2', y.toFixed(1));
+        line.setAttribute('class', 'map-graticule');
+        worldMapSvg.appendChild(line);
+      });
+
+      const land = document.createElementNS(ns, 'path');
+      land.setAttribute('d', meta.path);
+      land.setAttribute('class', 'map-land');
+      worldMapSvg.appendChild(land);
+
+      const pinsLayer = document.createElementNS(ns, 'g');
+      pinsLayer.setAttribute('id', 'map-pins-layer');
+      worldMapSvg.appendChild(pinsLayer);
+    }
+
+    function showTooltip(text, xPct, yPct) {
+      if (!tooltip) return;
+      tooltip.textContent = text;
+      tooltip.style.left = xPct + '%';
+      tooltip.style.top = yPct + '%';
+      tooltip.hidden = false;
+    }
+
+    function hideTooltip() {
+      if (tooltip) tooltip.hidden = true;
+    }
+
+    function setActiveKey(key) {
+      activeKey = key;
+      worldMapSvg.querySelectorAll('.map-pin-group').forEach(g => {
+        g.classList.toggle('active', g.dataset.key === key);
+      });
+      if (tbody) {
+        tbody.querySelectorAll('tr[data-key]').forEach(tr => {
+          tr.classList.toggle('active', tr.dataset.key === key);
+        });
+      }
+    }
+
+    function renderPins() {
+      if (!mapMeta) return;
+      const layer = worldMapSvg.querySelector('#map-pins-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const ns = 'http://www.w3.org/2000/svg';
+      const maxCount = rawLocations.reduce((m, l) => Math.max(m, l.count || 0), 1);
+
+      rawLocations.forEach(loc => {
+        const lat = Number(loc.lat);
+        const lon = Number(loc.lon);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+        const x = (lon + 180) * (mapMeta.width / 360);
+        const y = (mapMeta.latMax - lat) * (mapMeta.height / (mapMeta.latMax - mapMeta.latMin));
+        const r = 3.5 + Math.sqrt((loc.count || 1) / maxCount) * 6.5;
+        const key = `${loc.city}|${loc.countryCode || loc.country}`;
+        const label = `${loc.city}, ${countryName(loc.countryCode || loc.country)} · ${loc.count} ${loc.count === 1 ? 'view' : 'views'}`;
+
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('class', 'map-pin-group' + (activeKey === key ? ' active' : ''));
+        g.dataset.key = key;
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', label);
+
+        const halo = document.createElementNS(ns, 'circle');
+        halo.setAttribute('cx', x.toFixed(1));
+        halo.setAttribute('cy', y.toFixed(1));
+        halo.setAttribute('r', (r * 1.9).toFixed(1));
+        halo.setAttribute('class', 'map-pin-halo');
+        g.appendChild(halo);
+
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', x.toFixed(1));
+        dot.setAttribute('cy', y.toFixed(1));
+        dot.setAttribute('r', r.toFixed(1));
+        dot.setAttribute('class', 'map-pin');
+        g.appendChild(dot);
+
+        const show = () => {
+          setActiveKey(key);
+          const svgRect = worldMapSvg.getBoundingClientRect();
+          const wrapRect = mapWrap.getBoundingClientRect();
+          const px = ((x / mapMeta.width) * svgRect.width + (svgRect.left - wrapRect.left)) / wrapRect.width * 100;
+          const py = ((y / mapMeta.height) * svgRect.height + (svgRect.top - wrapRect.top)) / wrapRect.height * 100;
+          showTooltip(label, px, py);
+        };
+        g.addEventListener('mouseenter', show);
+        g.addEventListener('focus', show);
+        g.addEventListener('mouseleave', () => { setActiveKey(null); hideTooltip(); });
+        g.addEventListener('blur', () => { setActiveKey(null); hideTooltip(); });
+        layer.appendChild(g);
+      });
+    }
+
+    function renderTable() {
+      if (!tbody) return;
+      if (colName) colName.textContent = viewMode === 'countries' ? 'Country' : 'City, Country';
+      if (!rawLocations.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="visitors-empty">' +
+          (VISITORS_API_URL ? 'No public visits recorded yet.' : 'No live data yet — connect a backend endpoint to populate real visitor locations.') +
+          '</td></tr>';
+        return;
+      }
+
+      let rows = [];
+      if (viewMode === 'countries') {
+        colName.textContent = 'Country';
+        const agg = new Map();
+        rawLocations.forEach(l => {
+          const code = l.countryCode || l.country || 'XX';
+          agg.set(code, (agg.get(code) || 0) + (l.count || 0));
+        });
+        rows = Array.from(agg.entries())
+          .map(([code, count]) => ({ key: code, primary: countryName(code), secondary: code, count }))
+          .sort((a, b) => b.count - a.count);
+      } else {
+        colName.textContent = 'City, Country';
+        rows = rawLocations
+          .slice()
+          .sort((a, b) => (b.count || 0) - (a.count || 0))
+          .map(l => {
+            const code = l.countryCode || l.country || '';
+            return { key: `${l.city}|${code}`, primary: l.city || 'Unknown', secondary: countryName(code), count: l.count || 0 };
+          });
+      }
+
+      const maxCount = rows.reduce((m, r) => Math.max(m, r.count), 1);
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr data-key="${escHtml(r.key)}">
+          <td class="col-rank">${i + 1}</td>
+          <td><strong>${escHtml(r.primary)}</strong><span class="vis-country-sub">${escHtml(r.secondary)}</span></td>
+          <td class="col-bar"><div class="share-track"><div class="share-fill" style="width:${Math.max(4, Math.round((r.count / maxCount) * 100))}%"></div></div></td>
+          <td class="col-num">${r.count.toLocaleString()}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('tr[data-key]').forEach(tr => {
+        tr.addEventListener('mouseenter', () => {
+          if (viewMode === 'cities') setActiveKey(tr.dataset.key);
+        });
+        tr.addEventListener('mouseleave', () => setActiveKey(null));
+      });
+    }
+
+    modeTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        viewMode = tab.dataset.visMode;
+        modeTabs.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          t.setAttribute('aria-selected', String(t === tab));
+        });
+        renderTable();
+      });
+    });
+
+    fetch('./assets/world-map.json')
+      .then(r => r.json())
+      .then(meta => {
+        mapMeta = meta;
+        drawBaseMap(meta);
+        if (rawLocations.length) renderPins();
+      })
+      .catch(() => {
+        statusEl.textContent = 'Map unavailable';
+      });
+
+    if (!VISITORS_API_URL) {
+      statusEl.textContent = 'Not connected';
+      if (bannerEl) bannerEl.hidden = false;
+      renderTable();
+    } else {
+      statusEl.textContent = 'Loading…';
+      fetch(VISITORS_API_URL, { method: 'GET' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+          rawLocations = Array.isArray(data.locations) ? data.locations : [];
+          const countries = new Set(rawLocations.map(l => l.countryCode || l.country).filter(Boolean));
+          totalEl.textContent = (data.total || 0).toLocaleString();
+          countriesEl.textContent = countries.size.toLocaleString();
+          citiesEl.textContent = rawLocations.length.toLocaleString();
+          updatedEl.textContent = data.updatedAt ? 'Updated ' + new Date(data.updatedAt).toLocaleDateString() : 'Live public data';
+          statusEl.textContent = 'Live';
+          renderPins();
+          renderTable();
+        })
+        .catch(() => {
+          statusEl.textContent = 'Unavailable';
+          if (bannerEl) bannerEl.hidden = false;
+          renderTable();
+        });
+    }
+  }
+
+  recordSessionVisit();
 })();
