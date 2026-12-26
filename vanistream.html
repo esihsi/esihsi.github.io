@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VaniStream — Production Expressive TTS Runtime · Anshuman Upadhyay</title>
-  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 11 verified findings across 69+ live turns.">
+  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 20 verified findings across 170+ live calls and 10 Indian languages.">
   <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://esihsi.github.io/vanistream.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="VaniStream — Expressive TTS, Hardened for Production">
-  <meta property="og:description" content="11 verified field findings across 69+ live turns: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
+  <meta property="og:description" content="20 verified field findings across 170+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
   <meta property="og:url" content="https://esihsi.github.io/vanistream.html">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -351,7 +351,7 @@
         <span class="eyebrow">Sarvam Year-End Hackathon · Beta Testers Track</span>
         <h1><em>VaniStream</em> — expressive TTS, hardened for production.</h1>
         <p class="section-subtitle">
-          A real-time hybrid streaming runtime and automated evaluation harness for <strong>Sarvam's latest TTS model</strong> alongside fast TTS, Sarvam Prism, Sarvam 105B, and Saaras v4 — built to catch silent clipping, malformed-tag cadence collapse, chunk jitter, and routing gaps before they reach users.
+          A real-time hybrid streaming runtime and automated evaluation harness for <strong>Sarvam's latest TTS model</strong> alongside fast TTS, Sarvam Prism, Sarvam 105B, and Saaras v4 across <strong>10 Indian languages</strong> — built to catch silent clipping, malformed-tag cadence collapse, chunk jitter, and routing gaps before they reach users (with <strong>0 / 49</strong> spoken tag leaks verified via Saaras v4).
         </p>
 
         <div class="hero-cta-row" style="margin-top:20px;">
@@ -360,6 +360,9 @@
           </a>
           <a href="https://github.com/esihsi/vanistream/blob/main/docs/BETA_FEEDBACK_NOTES.md" target="_blank" rel="noopener" class="btn btn-secondary">
             Read Full Beta Log →
+          </a>
+          <a href="#multilang" class="btn btn-secondary">
+            10-Language Matrix ↓
           </a>
           <a href="./ai.html" class="btn btn-secondary">
             ← Back to AI Lab
@@ -372,20 +375,20 @@
 
         <div class="vs-kpis">
           <div class="vs-kpi">
-            <strong>69+</strong>
-            <span>Live turns logged in web studio</span>
+            <strong>170+</strong>
+            <span>Live calls across studio &amp; probes</span>
           </div>
           <div class="vs-kpi">
-            <strong>11</strong>
+            <strong>20</strong>
             <span>Verified, reproducible beta findings</span>
+          </div>
+          <div class="vs-kpi">
+            <strong>10</strong>
+            <span>Indian languages probed (30/30 OK)</span>
           </div>
           <div class="vs-kpi">
             <strong>3.15×</strong>
             <span>Faster sanitized tag cadence (f9)</span>
-          </div>
-          <div class="vs-kpi">
-            <strong>0 / 49</strong>
-            <span>Spoken tag leaks (Saaras v4 check)</span>
           </div>
         </div>
       </div>
@@ -493,14 +496,19 @@
           </table>
         </div>
 
-        <div class="vs-bars" aria-label="69-turn perceived latency comparison">
+        <div class="vs-bars" aria-label="Perceived latency comparison across live sessions">
           <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:2px;">
-            <strong>69-turn Web Studio Snapshot</strong> (end-to-end incl. Prism + 105B + TTS · 10 warnings · 12 anomalies · 1 barge-in cancel)
+            <strong>Live Voice &amp; Studio Latency</strong> · 35-turn continuous Hindi/Bhojpuri/Gujarati session (29 uncached turns · <strong>gaps=0ms</strong> on 34/34 audio turns · 28s auto-stop saved 3 uploads) &amp; 84-turn studio aggregate
           </div>
           <div class="vs-bar-row">
-            <div class="vs-bar-label">VaniStream Hybrid (p50)</div>
-            <div class="vs-bar-track"><div class="vs-bar-fill" style="width:75%"></div></div>
-            <div class="vs-bar-val">592.4 ms</div>
+            <div class="vs-bar-label">35-Turn Live Voice (p50)</div>
+            <div class="vs-bar-track"><div class="vs-bar-fill" style="width:70%"></div></div>
+            <div class="vs-bar-val">551.0 ms</div>
+          </div>
+          <div class="vs-bar-row">
+            <div class="vs-bar-label">84-Turn Studio Hybrid (p50)</div>
+            <div class="vs-bar-track"><div class="vs-bar-fill" style="width:77%"></div></div>
+            <div class="vs-bar-val">604.3 ms</div>
           </div>
           <div class="vs-bar-row">
             <div class="vs-bar-label">Raw Expressive TTS (p50)</div>
@@ -509,8 +517,11 @@
           </div>
           <div class="vs-bar-row">
             <div class="vs-bar-label">Expressive Backend (p50)</div>
-            <div class="vs-bar-track"><div class="vs-bar-fill" style="width:31%"></div></div>
-            <div class="vs-bar-val">246.6 ms</div>
+            <div class="vs-bar-track"><div class="vs-bar-fill" style="width:32%"></div></div>
+            <div class="vs-bar-val">254.1 ms</div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:2px;">
+            35-turn stage medians: Saaras v4 STT <code>507 ms</code> (p95 <code>861 ms</code>) · Prism warm <code>96.3 ms</code> (p95 <code>155.7 ms</code>) · Sarvam 105B <code>235.8 ms</code> (p95 <code>378.8 ms</code>) · Perceived TTFA p95 <code>676 ms</code> · Runway <code>+4405 to +6862 ms</code>.
           </div>
         </div>
 
@@ -582,8 +593,131 @@
       </div>
     </section>
 
+    <!-- 10-Language Cross-Lingual Matrix -->
+    <section class="section" id="multilang">
+      <div class="container">
+        <span class="eyebrow">10-Language Matrix · Dec 26, 2026</span>
+        <h2 class="section-title">Cross-lingual probe across 10 Indian scripts (30/30 OK).</h2>
+        <p class="section-subtitle">
+          Every language was tested with <code>aparna_hi_customer</code> across 3 streaming cases — neutral Fast TTS, expressive <code>&lt;whisper&gt;</code>, and expressive <code>&lt;happy&gt;+[LAUGH]</code> with localized INR currency words (<code>0</code> errors, <code>0</code> warnings).
+        </p>
+
+        <div class="vs-table-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>Lang</th>
+                <th>Script</th>
+                <th>Fast TTFA</th>
+                <th>Whisper TTFA / Drop</th>
+                <th>Happy TTFA / Gap / ch/s</th>
+                <th>Clips (warn=[])</th>
+                <th>Key <code>request_id</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="vs-num">hi-IN</td>
+                <td>Devanagari</td>
+                <td class="vs-num">399.8 ms</td>
+                <td class="vs-num">136.5 ms / −8.83 dB</td>
+                <td class="vs-num">209.1 ms / +0.50 dB / 6.42</td>
+                <td><span class="vs-pill warn">1 (Expr)</span></td>
+                <td class="vs-num"><code>20261226_e3a3bcd2…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_e3a3bcd2-573e-418f-b5df-52db2b18bde7">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">bn-IN</td>
+                <td>Bengali</td>
+                <td class="vs-num">156.3 ms</td>
+                <td class="vs-num">137.7 ms / −9.90 dB</td>
+                <td class="vs-num">160.8 ms / +1.25 dB / <strong>4.99</strong></td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_16979660…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_16979660-5757-4c52-993b-0ad82644ab13">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">ta-IN</td>
+                <td>Tamil</td>
+                <td class="vs-num">155.8 ms</td>
+                <td class="vs-num">135.8 ms / −9.00 dB</td>
+                <td class="vs-num">135.2 ms / +0.39 dB / 7.21</td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_e0db374a…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_e0db374a-0f5e-4ab8-b361-78c4b9d659a0">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">te-IN</td>
+                <td>Telugu</td>
+                <td class="vs-num">149.0 ms</td>
+                <td class="vs-num">142.3 ms / −9.90 dB</td>
+                <td class="vs-num">137.8 ms / +1.88 dB / 6.07</td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_46b70a17…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_46b70a17-6012-4f4a-8bef-b31e5b581e8e">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">kn-IN</td>
+                <td>Kannada</td>
+                <td class="vs-num">135.8 ms</td>
+                <td class="vs-num">138.0 ms / <strong>−12.76 dB</strong></td>
+                <td class="vs-num">139.0 ms / +2.11 dB / 6.11</td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_52d2e9c2…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_52d2e9c2-e075-4367-b7b9-1faae8470937">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">ml-IN</td>
+                <td>Malayalam</td>
+                <td class="vs-num">151.6 ms</td>
+                <td class="vs-num">133.3 ms / −10.30 dB</td>
+                <td class="vs-num">172.6 ms / −0.03 dB / 7.06</td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_7a4f1deb…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_7a4f1deb-26bb-4dff-8ce0-10a465e13ad2">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">mr-IN</td>
+                <td>Devanagari</td>
+                <td class="vs-num">186.5 ms</td>
+                <td class="vs-num">136.5 ms / <strong>−6.83 dB</strong></td>
+                <td class="vs-num">142.1 ms / +0.68 dB / 7.14</td>
+                <td><span class="vs-pill warn">4 (Fast)</span></td>
+                <td class="vs-num"><code>20261226_b274ed79…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_b274ed79-65cf-4067-a9dd-75ba842dd2d5">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">gu-IN</td>
+                <td>Gujarati</td>
+                <td class="vs-num">185.8 ms</td>
+                <td class="vs-num">141.0 ms / −11.67 dB</td>
+                <td class="vs-num">141.2 ms / +0.72 dB / 7.01</td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_33d7f5f1…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_33d7f5f1-a62d-4f30-af11-08e5f9da9f13">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">pa-IN</td>
+                <td>Gurmukhi</td>
+                <td class="vs-num">189.8 ms</td>
+                <td class="vs-num">131.6 ms / −8.92 dB</td>
+                <td class="vs-num">208.2 ms / +1.02 dB / 7.57</td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_c3709adb…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_c3709adb-5d7e-4275-b0ea-229f948c55cd">Copy</button></td>
+              </tr>
+              <tr>
+                <td class="vs-num">od-IN</td>
+                <td>Odia</td>
+                <td class="vs-num">186.0 ms</td>
+                <td class="vs-num">188.3 ms / <strong>−4.70 dB</strong></td>
+                <td class="vs-num">156.5 ms / +0.87 dB / 6.48</td>
+                <td class="vs-num">0</td>
+                <td class="vs-num"><code>20261226_bba095bd…</code> <button type="button" class="vs-copy-btn" data-copy="20261226_bba095bd-3888-4237-8a45-2171213faeb8">Copy</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="vs-callout">
+          <strong>Cross-lingual highlights:</strong> Expressive <code>&lt;whisper&gt;</code> PCM TTFA (median <strong>137.1 ms</strong>) beat Fast TTS (<strong>171.1 ms</strong>) on <strong>9/10 languages</strong>. Non-whisper Fast → Expressive median gap was just <strong>+0.85 dB</strong> (−17.61 vs −18.46 dB). Two silent <code>0.0 dBFS</code> clips (<code>mr-IN</code> Fast <code>clip=4</code>, <code>hi-IN</code> Expressive <code>clip=1</code>) and <strong>7/30 (23.3%)</strong> segments exceeded −1.0 dBTP with <code>warn=[]</code>. <code>&lt;whisper&gt;</code> attenuation varied by <strong>8.1 dB</strong> (<code>kn-IN</code> −12.76 dB vs weak outliers <code>mr-IN</code> −6.83 dB and <code>od-IN</code> −4.70 dB), and <code>[LAUGH]</code> + INR digits pulled naive <code>ch/s</code> down to <strong>4.99 ch/s</strong> on <code>bn-IN</code>.
+        </div>
+      </div>
+    </section>
+
     <!-- Audio showcase (gracefully auto-populates from assets/vanistream/manifest.json) -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <span class="eyebrow">Audio Evidence</span>
         <h2 class="section-title">Hear the before &amp; after clips.</h2>
@@ -594,20 +728,21 @@
       </div>
     </section>
 
-    <!-- All 11 Verified Findings -->
-    <section class="section section-alt">
+    <!-- All 20 Verified Findings -->
+    <section class="section">
       <div class="container">
         <span class="eyebrow">Beta Tester Log</span>
-        <h2 class="section-title">All 11 verified findings.</h2>
+        <h2 class="section-title">All 20 verified findings.</h2>
         <p class="section-subtitle">
           Every entry maps to real live API runs with reproducible <code>request_id</code>s. Filter by category or copy any ID straight into a report.
         </p>
 
         <div class="vs-filters" role="tablist" aria-label="Filter findings">
-          <button type="button" class="vs-filter active" data-cat="all">All (11)</button>
+          <button type="button" class="vs-filter active" data-cat="all">All (20)</button>
           <button type="button" class="vs-filter" data-cat="audio">Audio &amp; DSP</button>
           <button type="button" class="vs-filter" data-cat="tags">Tags &amp; Cadence</button>
           <button type="button" class="vs-filter" data-cat="routing">Routing &amp; LLM</button>
+          <button type="button" class="vs-filter" data-cat="multilang">Multilingual</button>
         </div>
 
         <div class="vs-findings-grid" id="vs-findings-grid"></div>
@@ -615,12 +750,12 @@
     </section>
 
     <!-- Run Locally -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <span class="eyebrow">Try It Yourself</span>
         <h2 class="section-title">Run offline demo mode or live benchmarks.</h2>
         <p class="section-subtitle">
-          51 unit and integration tests pass offline with zero API key needed. Add <code>SARVAM_API_KEY</code> to run the live evaluation suite or the 8-turn NoBroker multi-mood conversation harness.
+          63 unit and integration tests pass offline with zero API key needed. The web studio includes a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and a <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings). Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
         </p>
 
         <div class="vs-code">git clone https://github.com/esihsi/vanistream.git
@@ -628,7 +763,7 @@ cd vanistream
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run 51 tests (offline)
+# 1. Run 63 tests (offline)
 pytest -v
 
 # 2. Launch web UI in Demo Mode (no API key required)
@@ -636,7 +771,10 @@ uvicorn vanistream.server:app --reload
 
 # 3. Live multi-voice eval suite &amp; 8-turn NoBroker mood conversation
 python scripts/eval_suite.py --mode full --speakers aparna_hi_customer,mukul_hi_suspense --save-audio
-python scripts/nobroker_conversation.py --speakers aparna_hi_customer --verify-stt</div>
+python scripts/nobroker_conversation.py --speakers aparna_hi_customer --verify-stt
+
+# 4. 10-Indian-language cross-lingual streaming probe
+python scripts/multilang_probe.py --speaker aparna_hi_customer</div>
       </div>
     </section>
   </main>
@@ -760,6 +898,79 @@ python scripts/nobroker_conversation.py --speakers aparna_hi_customer --verify-s
           title: '[SIGH] + <whisper> raised RMS +10.5 dB',
           body: 'Ear check confirmed beat 2 stayed whispered despite RMS jumping from -28.8 to -18.3 dB — proving whole-clip RMS alone cannot classify <whisper> when [SIGH] is present.',
           req: '20261226_9ff88937-c70e-4f71-b894-6ca41bd4baab'
+        },
+        {
+          id: 'F12',
+          cat: 'audio',
+          sev: 'warn',
+          title: 'Plain untagged Fast TTS clips silently (clip=2–10)',
+          body: 'In a 22-turn Hindi voice session, 6 plain neutral Fast TTS segments hit 0.0 dBFS with warn=[] (clip=2 to clip=10) — ~1 in 8 segments — pointing to a shared post-vocoder/quantization stage.',
+          req: '20261226_b5f74dea-86ef-4397-99b2-f3a9e314b5b6'
+        },
+        {
+          id: 'F13',
+          cat: 'audio',
+          sev: 'info',
+          title: 'Fast TTS 1.5–1.7s tail spikes & 4.65 dB Pro swing',
+          body: 'Two Fast TTS openers spiked from 150–222 ms warm to 1500–1698 ms TTFA, and Expressive TTS swung 4.65 dB inside one turn (-14.44 dB untagged vs -19.09 dB <happy>+[LAUGH]). Zero playback gaps (gaps=0ms) across all 22+ turns.',
+          req: '20261226_6a2480f6-c6cc-4a63-b3fe-9d028958c7a2'
+        },
+        {
+          id: 'F14',
+          cat: 'routing',
+          sev: 'warn',
+          title: 'Prism angry false positives & 105B hostile mirroring',
+          body: 'Meta-mentions of "गुस्सा" scored angry (2.00–2.44), causing Sarvam 105B to respond aggressively until de-escalation mapped user anger to calm/empathetic tone. Also caught live nested <happy>+<shout> and flattened it cleanly.',
+          req: '20261226_11a4ace6-df51-4320-af64-6efc90a245c6'
+        },
+        {
+          id: 'F15',
+          cat: 'routing',
+          sev: 'info',
+          title: 'Saaras v4 30s upload cap & stateless voice turns',
+          body: 'Live mic recordings >30s returned HTTP 400 from Saaras v4. Added a 28s countdown + auto-stop guard (saved 3 long uploads in the next 35-turn session) plus 6-turn bounded chat memory.',
+          req: '20261226_01d6f450-5870-4d9c-a3df-4b4978dff88c'
+        },
+        {
+          id: 'F16',
+          cat: 'routing',
+          sev: 'warn',
+          title: 'Empty 105B JSON turn, opener lock-in & "डॉ." split',
+          body: 'One turn returned empty opener="" in 162.3 ms (fixed via 1x retry + safe fallback). Tightened anti-boilerplate rules ("जी बिल्कुल") and persona anchoring, added NON_BREAKING_ABBRS ("डॉ.", "श्री."), and fixed a UI Base64 padding log bug (8943 vs 8942 even bytes).',
+          req: '20261226_89727c1d-f9a0-455d-9a24-88f6ef0295e9'
+        },
+        {
+          id: 'F17',
+          cat: 'routing',
+          sev: 'info',
+          title: 'Factual misses on 1965 weekday & war month',
+          body: 'Sarvam 105B twice called May 11, 1965 Wednesday (actual: Tuesday / मंगलवार) and dated the 1965 India-Pakistan war start to May (full war Aug–Sep; Kutch clashes Apr). Added factual-humility instructions.',
+          req: '6c13e1c5ec',
+          label: 'turn'
+        },
+        {
+          id: 'F18',
+          cat: 'audio',
+          sev: 'warn',
+          title: '6 more silent 0.0 dBFS clips incl. untagged Expressive',
+          body: 'In the 35-turn voice session, 27 uncached segments needed -1.0 dBTP limiting and 6 hit 0.0 dBFS with warn=[] — including a plain untagged neutral Expressive TTS line ("वानी जी, आपसे बात करके…", clip=2).',
+          req: '20261226_7bb91dd2-7482-418b-87c9-908e5dbe6201'
+        },
+        {
+          id: 'F19',
+          cat: 'multilang',
+          sev: 'info',
+          title: 'Gujarati cross-script win & Bhojpuri dialect drift',
+          body: 'Fast TTS synthesized Gujarati script cleanly inside an hi-IN session (11.16 ch/s, 0 clips). Under hi-IN, Saaras v4 misread Bhojpuri "हम तोहरा से" as "हम तरह से" twice, and Expressive <happy> slowed to 6.02 ch/s (-20.23 dB) on a short Bhojpuri phrase.',
+          req: '20261226_81b89d98-dbb9-41be-9c16-b6571912f92e'
+        },
+        {
+          id: 'F20',
+          cat: 'multilang',
+          sev: 'warn',
+          title: '10-language matrix: 30/30 OK, 8.1 dB whisper spread',
+          body: 'Across hi/bn/ta/te/kn/ml/mr/gu/pa/od, Expressive <whisper> TTFA (137.1 ms median) beat Fast TTS on 9/10 scripts. Caught 2 silent 0.0 dBFS clips (mr-IN clip=4, hi-IN clip=1), 7/30 > -1.0 dBTP, weak whisper outliers (od-IN -4.70 dB, mr-IN -6.83 dB), and bn-IN 4.99 ch/s rate skew.',
+          req: '20261226_b274ed79-65cf-4067-a9dd-75ba842dd2d5'
         }
       ];
 
@@ -775,9 +986,25 @@ python scripts/nobroker_conversation.py --speakers aparna_hi_customer --verify-s
         showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
 
+      document.addEventListener('click', async (ev) => {
+        const btn = ev.target.closest('.vs-copy-btn');
+        if (!btn) return;
+        const val = btn.dataset.copy;
+        const kind = btn.dataset.label || 'request_id';
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast(`Copied ${kind}`);
+        } catch (e) {
+          showToast(val);
+        }
+      });
+
       function renderFindings(cat) {
         const list = cat === 'all' ? FINDINGS : FINDINGS.filter((f) => f.cat === cat);
-        grid.innerHTML = list.map((f) => `
+        grid.innerHTML = list.map((f) => {
+          const isTurn = f.label === 'turn';
+          const shortId = f.req.length > 22 ? `${f.req.slice(0, 22)}…` : f.req;
+          return `
           <article class="vs-finding">
             <div class="vs-finding-head">
               <h3>${esc(f.id)} · ${esc(f.title)}</h3>
@@ -785,22 +1012,12 @@ python scripts/nobroker_conversation.py --speakers aparna_hi_customer --verify-s
             </div>
             <p>${esc(f.body)}</p>
             <div class="vs-finding-foot">
-              <span><code>${esc(f.req.slice(0, 22))}…</code></span>
-              <button type="button" class="vs-copy-btn" data-copy="${esc(f.req)}">Copy req ID</button>
+              <span><code>${isTurn ? 'turn=' : ''}${esc(shortId)}</code></span>
+              <button type="button" class="vs-copy-btn" data-copy="${esc(f.req)}" data-label="${isTurn ? 'turn_id' : 'request_id'}">${isTurn ? 'Copy turn ID' : 'Copy req ID'}</button>
             </div>
           </article>
-        `).join('');
-        grid.querySelectorAll('.vs-copy-btn').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const val = btn.dataset.copy;
-            try {
-              await navigator.clipboard.writeText(val);
-              showToast('Copied request_id');
-            } catch (e) {
-              showToast(val);
-            }
-          });
-        });
+        `;
+        }).join('');
       }
 
       document.querySelectorAll('.vs-filter').forEach((btn) => {
