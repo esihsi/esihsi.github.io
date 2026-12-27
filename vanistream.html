@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VaniStream — Production Expressive TTS Runtime · Anshuman Upadhyay</title>
-  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 31 verified findings across 280+ live calls and 10 Indian languages.">
+  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 32 verified findings across 335+ live calls and 10 Indian languages.">
   <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://esihsi.github.io/vanistream.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="VaniStream — Expressive TTS, Hardened for Production">
-  <meta property="og:description" content="31 verified field findings across 280+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
+  <meta property="og:description" content="32 verified field findings across 335+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
   <meta property="og:url" content="https://esihsi.github.io/vanistream.html">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -380,11 +380,11 @@
 
         <div class="vs-kpis">
           <div class="vs-kpi">
-            <strong>280+</strong>
+            <strong>335+</strong>
             <span>Live calls across studio &amp; probes</span>
           </div>
           <div class="vs-kpi">
-            <strong>31</strong>
+            <strong>32</strong>
             <span>Verified, reproducible beta findings</span>
           </div>
           <div class="vs-kpi">
@@ -530,7 +530,8 @@
             Dec 27 12-turn storytelling session (36 streams, <code>gaps=0ms</code> on 12/12, <code>warn=[]</code>): Perceived TTFA <code>669 / 789 ms</code> · Fast TTS <code>227 ms</code> (max <code>1612 ms</code>) · Expressive TTS <code>253 ms</code> (max <code>283 ms</code>).<br>
             Dec 27 22-turn multilingual session (<code>hi→gu→bn→pa→mr</code>, 59 streams, <code>gaps=0ms</code> on 22/22, <code>warn=[]</code>): Perceived TTFA <code>611 / 729 ms</code> · Saaras v4 STT <code>388 ms</code> · Prism <code>81.3 ms</code>.<br>
             Dec 27 12-turn gauntlet + translation probe (<code>hi→bn→en→Bhojpuri→Urdu→English</code>, 43 streams, <code>gaps=0ms</code>): first 7 turns <code>0/19</code> hard clips (<code>564 / 625 ms</code>, clean Urdu <code>11.52s</code>); last 5 exposed sticky Bengali &amp; <code>hist=0</code> fake translation (<code>647d52a5f1</code>, <code>0/7</code> clips, <code>17.36s</code> in <code>1.8s</code>).<br>
-            Dec 27 parallel fan-out check (4 turns, 21 streams, <code>144.64s</code> audio, <code>gaps=0ms</code>, <code>warn=[]</code>): pure 4-script output in <code>293–314 ms</code> wall time; Fast runway (<code>+2688 ms</code>) masked the first <code>1486 ms</code> Expressive TTS tail spike (<code>33434dc0cd</code>).
+            Dec 27 parallel fan-out check (4 turns, 21 streams, <code>144.64s</code> audio, <code>gaps=0ms</code>, <code>warn=[]</code>): pure 4-script output in <code>293–314 ms</code> wall time; Fast runway (<code>+2688 ms</code>) masked the first <code>1486 ms</code> Expressive TTS tail spike (<code>33434dc0cd</code>).<br>
+            Live Railway production (55 turns, 126 <code>request_id</code>s, <code>hi/bn/od/pa</code>, 100% PII-redacted): region switch dropped Perceived TTFA <code>1082.2/1708.1 → 662.7/887.6 ms</code> (−39%/−48%) and Expressive TTS <code>583.1 → 302.4 ms</code> (−48%), with <code>25/25</code> positive-runway turns (<code>+1175–8295 ms</code>).
           </div>
         </div>
 
@@ -737,17 +738,17 @@
       </div>
     </section>
 
-    <!-- All 31 Verified Findings -->
+    <!-- All 32 Verified Findings -->
     <section class="section">
       <div class="container">
         <span class="eyebrow">Beta Tester Log</span>
-        <h2 class="section-title">All 31 verified findings.</h2>
+        <h2 class="section-title">All 32 verified findings.</h2>
         <p class="section-subtitle">
           Every entry maps to real live API runs with reproducible <code>request_id</code>s. Filter by category or copy any ID straight into a report.
         </p>
 
         <div class="vs-filters" role="tablist" aria-label="Filter findings">
-          <button type="button" class="vs-filter active" data-cat="all">All (31)</button>
+          <button type="button" class="vs-filter active" data-cat="all">All (32)</button>
           <button type="button" class="vs-filter" data-cat="audio">Audio &amp; DSP</button>
           <button type="button" class="vs-filter" data-cat="tags">Tags &amp; Cadence</button>
           <button type="button" class="vs-filter" data-cat="routing">Routing &amp; LLM</button>
@@ -764,7 +765,7 @@
         <span class="eyebrow">Try It Yourself</span>
         <h2 class="section-title">Run offline demo mode or live benchmarks.</h2>
         <p class="section-subtitle">
-          68 unit and integration tests pass offline with zero API key needed. The web studio includes a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and a <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings). Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
+          69 unit and integration tests pass offline with zero API key needed. The web studio includes a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and a <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings). Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
         </p>
 
         <div class="vs-code">git clone https://github.com/esihsi/vanistream.git
@@ -772,7 +773,7 @@ cd vanistream
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run 68 tests (offline)
+# 1. Run 69 tests (offline)
 pytest -v
 
 # 2. Launch web UI in Demo Mode (no API key required)
@@ -1068,6 +1069,14 @@ python scripts/multilang_probe.py --speaker aparna_hi_customer</div>
           title: 'First 1486 ms Expressive spike hidden + Bengali clip=4',
           body: 'Parallel per-language fan-out returned pure 4-script outputs in 293-314 ms (144.64s audio, gaps=0ms, warn=[]). Fast TTS runway (+2688 ms) cleanly hid the first 1486 ms Expressive TTS tail spike (20261227_0bfc6772-269d-4b28-80ea-0249e4a4f7fd). Caught 3rd straight Bengali Fast clip=4 (warn=[]); upgraded to clause-aware target-language extraction across 13 languages.',
           req: '20261227_0bfc6772-269d-4b28-80ea-0249e4a4f7fd'
+        },
+        {
+          id: 'F32',
+          cat: 'latency',
+          sev: 'warn',
+          title: 'Railway 55-turn telemetry: cold TLS tax, 3× bn-IN empty 105B & whisper clip',
+          body: 'Across 55 PII-redacted Railway turns (126 request_ids, breaker closed, 25/25 positive runway), region switch cut Perceived TTFA 1082→663 ms p50 (−39%) and p95 1708→888 ms (−48%). Caught httpx default keepalive_expiry=5s (+169–273 ms cold Prism tax → fixed to 60s), 6 empty Sarvam 105B completions (incl. 3× bn-IN streak), 3 silent peak_clipping turns (incl. hi-IN <whisper> & 4th bn-IN Fast), and 1657.5 ms Fast spike.',
+          req: '20261227_977e483e-327f-4681-9eea-b057fe4ac32f'
         }
       ];
 
