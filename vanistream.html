@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VaniStream — Production Expressive TTS Runtime · Anshuman Upadhyay</title>
-  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 28 verified findings across 265+ live calls and 10 Indian languages.">
+  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 29 verified findings across 270+ live calls and 10 Indian languages.">
   <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://esihsi.github.io/vanistream.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="VaniStream — Expressive TTS, Hardened for Production">
-  <meta property="og:description" content="28 verified field findings across 265+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
+  <meta property="og:description" content="29 verified field findings across 270+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
   <meta property="og:url" content="https://esihsi.github.io/vanistream.html">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -377,11 +377,11 @@
 
         <div class="vs-kpis">
           <div class="vs-kpi">
-            <strong>265+</strong>
+            <strong>270+</strong>
             <span>Live calls across studio &amp; probes</span>
           </div>
           <div class="vs-kpi">
-            <strong>28</strong>
+            <strong>29</strong>
             <span>Verified, reproducible beta findings</span>
           </div>
           <div class="vs-kpi">
@@ -526,7 +526,7 @@
             35-turn stage medians: Saaras v4 STT <code>507 ms</code> (p95 <code>861 ms</code>) · Prism warm <code>96.3 ms</code> (p95 <code>155.7 ms</code>) · Sarvam 105B <code>235.8 ms</code> (p95 <code>378.8 ms</code>) · Perceived TTFA p95 <code>676 ms</code> · Runway <code>+4405 to +6862 ms</code>.<br>
             Dec 27 12-turn storytelling session (36 streams, <code>gaps=0ms</code> on 12/12, <code>warn=[]</code>): Perceived TTFA <code>669 / 789 ms</code> · Fast TTS <code>227 ms</code> (max <code>1612 ms</code>) · Expressive TTS <code>253 ms</code> (max <code>283 ms</code>).<br>
             Dec 27 22-turn multilingual session (<code>hi→gu→bn→pa→mr</code>, 59 streams, <code>gaps=0ms</code> on 22/22, <code>warn=[]</code>): Perceived TTFA <code>611 / 729 ms</code> · Saaras v4 STT <code>388 ms</code> · Prism <code>81.3 ms</code>.<br>
-            Dec 27 11-turn gauntlet + translation probe (<code>hi→bn→en→Bhojpuri→Urdu→English</code>, 36 streams, <code>gaps=0ms</code>): first 7 turns <code>0/19</code> hard clips (<code>564 / 625 ms</code>, clean Urdu <code>11.52s</code>); last 4 exposed <code>0/4</code> English-translation compliance under sticky Bengali.
+            Dec 27 12-turn gauntlet + translation probe (<code>hi→bn→en→Bhojpuri→Urdu→English</code>, 43 streams, <code>gaps=0ms</code>): first 7 turns <code>0/19</code> hard clips (<code>564 / 625 ms</code>, clean Urdu <code>11.52s</code>); last 5 exposed sticky Bengali &amp; <code>hist=0</code> fake translation (<code>647d52a5f1</code>, <code>0/7</code> clips, <code>17.36s</code> in <code>1.8s</code>).
           </div>
         </div>
 
@@ -733,17 +733,17 @@
       </div>
     </section>
 
-    <!-- All 28 Verified Findings -->
+    <!-- All 29 Verified Findings -->
     <section class="section">
       <div class="container">
         <span class="eyebrow">Beta Tester Log</span>
-        <h2 class="section-title">All 28 verified findings.</h2>
+        <h2 class="section-title">All 29 verified findings.</h2>
         <p class="section-subtitle">
           Every entry maps to real live API runs with reproducible <code>request_id</code>s. Filter by category or copy any ID straight into a report.
         </p>
 
         <div class="vs-filters" role="tablist" aria-label="Filter findings">
-          <button type="button" class="vs-filter active" data-cat="all">All (28)</button>
+          <button type="button" class="vs-filter active" data-cat="all">All (29)</button>
           <button type="button" class="vs-filter" data-cat="audio">Audio &amp; DSP</button>
           <button type="button" class="vs-filter" data-cat="tags">Tags &amp; Cadence</button>
           <button type="button" class="vs-filter" data-cat="routing">Routing &amp; LLM</button>
@@ -1040,6 +1040,14 @@ python scripts/multilang_probe.py --speaker aparna_hi_customer</div>
           title: '0/4 English translation under sticky Bengali + clip=3',
           body: 'Four turns explicitly requested English translation, yet Sarvam 105B replied in Bengali 4/4 times (even promising "I will translate into English" in Bengali, then giving Bengali). Also caught a silent Bengali Fast TTS clip (0.0 dBFS, clip=3, warn=[]). Added explicit URGENT TURN OVERRIDE prompt rule.',
           req: '20261227_e11a6fad-637d-4d02-9e1c-e158add7ea51'
+        },
+        {
+          id: 'F29',
+          cat: 'routing',
+          sev: 'warn',
+          title: 'hist=0 fake English translation (Devanagari priming)',
+          body: 'Even at hist=0 with an English override line, Sarvam 105B announced "Here are your sentences in English", parroted the 2 Hindi lines untranslated, and claimed it translated them (0/7 clips, 17.36s in 1.8s). Swapped to a zero-Devanagari pure-English prompt (incl. ASR synonym "transfer").',
+          req: '20261227_ebdaa94e-312d-4fa3-93f6-544b4572216b'
         }
       ];
 
