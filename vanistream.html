@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VaniStream — Production Expressive TTS Runtime · Anshuman Upadhyay</title>
-  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 20 verified findings across 170+ live calls and 10 Indian languages.">
+  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 23 verified findings across 200+ live calls and 10 Indian languages.">
   <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://esihsi.github.io/vanistream.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="VaniStream — Expressive TTS, Hardened for Production">
-  <meta property="og:description" content="20 verified field findings across 170+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
+  <meta property="og:description" content="23 verified field findings across 200+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
   <meta property="og:url" content="https://esihsi.github.io/vanistream.html">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -377,11 +377,11 @@
 
         <div class="vs-kpis">
           <div class="vs-kpi">
-            <strong>170+</strong>
+            <strong>200+</strong>
             <span>Live calls across studio &amp; probes</span>
           </div>
           <div class="vs-kpi">
-            <strong>20</strong>
+            <strong>23</strong>
             <span>Verified, reproducible beta findings</span>
           </div>
           <div class="vs-kpi">
@@ -523,7 +523,8 @@
             <div class="vs-bar-val">254.1 ms</div>
           </div>
           <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:2px;">
-            35-turn stage medians: Saaras v4 STT <code>507 ms</code> (p95 <code>861 ms</code>) · Prism warm <code>96.3 ms</code> (p95 <code>155.7 ms</code>) · Sarvam 105B <code>235.8 ms</code> (p95 <code>378.8 ms</code>) · Perceived TTFA p95 <code>676 ms</code> · Runway <code>+4405 to +6862 ms</code>.
+            35-turn stage medians: Saaras v4 STT <code>507 ms</code> (p95 <code>861 ms</code>) · Prism warm <code>96.3 ms</code> (p95 <code>155.7 ms</code>) · Sarvam 105B <code>235.8 ms</code> (p95 <code>378.8 ms</code>) · Perceived TTFA p95 <code>676 ms</code> · Runway <code>+4405 to +6862 ms</code>.<br>
+            Dec 27 12-turn storytelling session (36 streams, <code>gaps=0ms</code> on 12/12, <code>warn=[]</code>): Perceived TTFA <code>669 / 789 ms</code> · Fast TTS <code>227 ms</code> (max <code>1612 ms</code>) · Expressive TTS <code>253 ms</code> (max <code>283 ms</code>).
           </div>
         </div>
 
@@ -730,17 +731,17 @@
       </div>
     </section>
 
-    <!-- All 20 Verified Findings -->
+    <!-- All 23 Verified Findings -->
     <section class="section">
       <div class="container">
         <span class="eyebrow">Beta Tester Log</span>
-        <h2 class="section-title">All 20 verified findings.</h2>
+        <h2 class="section-title">All 23 verified findings.</h2>
         <p class="section-subtitle">
           Every entry maps to real live API runs with reproducible <code>request_id</code>s. Filter by category or copy any ID straight into a report.
         </p>
 
         <div class="vs-filters" role="tablist" aria-label="Filter findings">
-          <button type="button" class="vs-filter active" data-cat="all">All (20)</button>
+          <button type="button" class="vs-filter active" data-cat="all">All (23)</button>
           <button type="button" class="vs-filter" data-cat="audio">Audio &amp; DSP</button>
           <button type="button" class="vs-filter" data-cat="tags">Tags &amp; Cadence</button>
           <button type="button" class="vs-filter" data-cat="routing">Routing &amp; LLM</button>
@@ -757,7 +758,7 @@
         <span class="eyebrow">Try It Yourself</span>
         <h2 class="section-title">Run offline demo mode or live benchmarks.</h2>
         <p class="section-subtitle">
-          63 unit and integration tests pass offline with zero API key needed. The web studio includes a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and a <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings). Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
+          64 unit and integration tests pass offline with zero API key needed. The web studio includes a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and a <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings). Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
         </p>
 
         <div class="vs-code">git clone https://github.com/esihsi/vanistream.git
@@ -765,7 +766,7 @@ cd vanistream
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run 63 tests (offline)
+# 1. Run 64 tests (offline)
 pytest -v
 
 # 2. Launch web UI in Demo Mode (no API key required)
