@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VaniStream — Production Expressive TTS Runtime · Anshuman Upadhyay</title>
-  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 27 verified findings across 260+ live calls and 10 Indian languages.">
+  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 28 verified findings across 265+ live calls and 10 Indian languages.">
   <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://esihsi.github.io/vanistream.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="VaniStream — Expressive TTS, Hardened for Production">
-  <meta property="og:description" content="27 verified field findings across 260+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
+  <meta property="og:description" content="28 verified field findings across 265+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
   <meta property="og:url" content="https://esihsi.github.io/vanistream.html">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -377,11 +377,11 @@
 
         <div class="vs-kpis">
           <div class="vs-kpi">
-            <strong>260+</strong>
+            <strong>265+</strong>
             <span>Live calls across studio &amp; probes</span>
           </div>
           <div class="vs-kpi">
-            <strong>27</strong>
+            <strong>28</strong>
             <span>Verified, reproducible beta findings</span>
           </div>
           <div class="vs-kpi">
@@ -526,7 +526,7 @@
             35-turn stage medians: Saaras v4 STT <code>507 ms</code> (p95 <code>861 ms</code>) · Prism warm <code>96.3 ms</code> (p95 <code>155.7 ms</code>) · Sarvam 105B <code>235.8 ms</code> (p95 <code>378.8 ms</code>) · Perceived TTFA p95 <code>676 ms</code> · Runway <code>+4405 to +6862 ms</code>.<br>
             Dec 27 12-turn storytelling session (36 streams, <code>gaps=0ms</code> on 12/12, <code>warn=[]</code>): Perceived TTFA <code>669 / 789 ms</code> · Fast TTS <code>227 ms</code> (max <code>1612 ms</code>) · Expressive TTS <code>253 ms</code> (max <code>283 ms</code>).<br>
             Dec 27 22-turn multilingual session (<code>hi→gu→bn→pa→mr</code>, 59 streams, <code>gaps=0ms</code> on 22/22, <code>warn=[]</code>): Perceived TTFA <code>611 / 729 ms</code> · Saaras v4 STT <code>388 ms</code> · Prism <code>81.3 ms</code>.<br>
-            Dec 27 7-turn gauntlet (<code>hi→bn→en→Bhojpuri→Urdu</code>, 19 streams, <code>gaps=0ms</code>, <code>0/19</code> hard clips): Perceived TTFA <code>564 / 625 ms</code> · Urdu Perso-Arabic TTS clean (<code>11.52s</code>, <code>14.06 ch/s</code>).
+            Dec 27 11-turn gauntlet + translation probe (<code>hi→bn→en→Bhojpuri→Urdu→English</code>, 36 streams, <code>gaps=0ms</code>): first 7 turns <code>0/19</code> hard clips (<code>564 / 625 ms</code>, clean Urdu <code>11.52s</code>); last 4 exposed <code>0/4</code> English-translation compliance under sticky Bengali.
           </div>
         </div>
 
@@ -733,17 +733,17 @@
       </div>
     </section>
 
-    <!-- All 27 Verified Findings -->
+    <!-- All 28 Verified Findings -->
     <section class="section">
       <div class="container">
         <span class="eyebrow">Beta Tester Log</span>
-        <h2 class="section-title">All 27 verified findings.</h2>
+        <h2 class="section-title">All 28 verified findings.</h2>
         <p class="section-subtitle">
           Every entry maps to real live API runs with reproducible <code>request_id</code>s. Filter by category or copy any ID straight into a report.
         </p>
 
         <div class="vs-filters" role="tablist" aria-label="Filter findings">
-          <button type="button" class="vs-filter active" data-cat="all">All (27)</button>
+          <button type="button" class="vs-filter active" data-cat="all">All (28)</button>
           <button type="button" class="vs-filter" data-cat="audio">Audio &amp; DSP</button>
           <button type="button" class="vs-filter" data-cat="tags">Tags &amp; Cadence</button>
           <button type="button" class="vs-filter" data-cat="routing">Routing &amp; LLM</button>
@@ -760,7 +760,7 @@
         <span class="eyebrow">Try It Yourself</span>
         <h2 class="section-title">Run offline demo mode or live benchmarks.</h2>
         <p class="section-subtitle">
-          66 unit and integration tests pass offline with zero API key needed. The web studio includes a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and a <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings). Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
+          67 unit and integration tests pass offline with zero API key needed. The web studio includes a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and a <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings). Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
         </p>
 
         <div class="vs-code">git clone https://github.com/esihsi/vanistream.git
@@ -768,7 +768,7 @@ cd vanistream
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run 66 tests (offline)
+# 1. Run 67 tests (offline)
 pytest -v
 
 # 2. Launch web UI in Demo Mode (no API key required)
@@ -1032,6 +1032,14 @@ python scripts/multilang_probe.py --speaker aparna_hi_customer</div>
           title: 'hi/bn A/B, Urdu TTS win & Maithili blend',
           body: 'Cleanest 7-turn gauntlet yet (0/19 hard clips, 564 ms p50, gaps=0ms). Same Bengali-Hindi line failed under hi-IN ("पौशा गाछी") but passed under bn-IN; Fast TTS synthesized 162 chars of Urdu Perso-Arabic cleanly (now split on ۔/؟ in compiler.py); Bhojpuri blended Maithili.',
           req: '20261227_b649352e-5143-418d-abaa-f59d516307be'
+        },
+        {
+          id: 'F28',
+          cat: 'routing',
+          sev: 'warn',
+          title: '0/4 English translation under sticky Bengali + clip=3',
+          body: 'Four turns explicitly requested English translation, yet Sarvam 105B replied in Bengali 4/4 times (even promising "I will translate into English" in Bengali, then giving Bengali). Also caught a silent Bengali Fast TTS clip (0.0 dBFS, clip=3, warn=[]). Added explicit URGENT TURN OVERRIDE prompt rule.',
+          req: '20261227_e11a6fad-637d-4d02-9e1c-e158add7ea51'
         }
       ];
 
