@@ -974,6 +974,30 @@ python scripts/multilang_probe.py --speaker aparna_hi_customer</div>
           title: '10-language matrix: 30/30 OK, 8.1 dB whisper spread',
           body: 'Across hi/bn/ta/te/kn/ml/mr/gu/pa/od, Expressive <whisper> TTFA (137.1 ms median) beat Fast TTS on 9/10 scripts. Caught 2 silent 0.0 dBFS clips (mr-IN clip=4, hi-IN clip=1), 7/30 > -1.0 dBTP, weak whisper outliers (od-IN -4.70 dB, mr-IN -6.83 dB), and bn-IN 4.99 ch/s rate skew.',
           req: '20261226_b274ed79-65cf-4067-a9dd-75ba842dd2d5'
+        },
+        {
+          id: 'F21',
+          cat: 'audio',
+          sev: 'warn',
+          title: '<happy> clips without [LAUGH] & 3rd Fast 1.6s spike',
+          body: 'In a 12-turn Hindi storytelling session (36 streams, gaps=0ms, warn=[]), 9/36 segments needed -1.0 dBTP limiting and 2 plain <happy> Expressive clips hit 0.0 dBFS (clip=5, clip=4). Fast TTS spiked to 1612 ms (3rd occurrence) while Expressive stayed <= 283 ms.',
+          req: '20261227_1b6cdc4b-120b-48c7-9bf6-09e1fd25b0e6'
+        },
+        {
+          id: 'F22',
+          cat: 'multilang',
+          sev: 'warn',
+          title: 'Chhath Puja "सूप" → "soup" & 4× 28s truncations',
+          body: 'Saaras v4 (hi-IN) transcribed Chhath Puja "सूप" (bamboo winnowing tray) as English "soup", causing Sarvam 105B to reply "वह स्वादिष्ट soup". 4/10 heartfelt stories hit our 28s auto-stop guard, showing why storytelling needs streaming/chunked STT.',
+          req: '20261227_e69a3e42-d9d9-4196-94cf-134d3b7ef6b4'
+        },
+        {
+          id: 'F23',
+          cat: 'routing',
+          sev: 'info',
+          title: 'Empty <happy></happy>, 2nd empty turn & false memory',
+          body: 'Our empty-LLM fallback fired live on turn e95b18d610 (644 ms). Sarvam 105B also emitted an empty <happy></happy> wrapper (now stripped in compiler.py), claimed cross-day memory, and called a 7-min-old turn "कल". Fixed via session-only prompt rule and chatHistory duplicate dedup.',
+          req: '20261227_1ea10926-7c02-4764-bccf-53522f627f5c'
         }
       ];
 
