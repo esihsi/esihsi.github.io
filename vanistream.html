@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VaniStream — Production Expressive TTS Runtime · Anshuman Upadhyay</title>
-  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 36 verified findings across 525+ live calls and 10 Indian languages.">
+  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 37 verified findings across 550+ live calls and 10 Indian languages.">
   <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://esihsi.github.io/vanistream.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="VaniStream — Expressive TTS, Hardened for Production">
-  <meta property="og:description" content="36 verified field findings across 525+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
+  <meta property="og:description" content="37 verified field findings across 550+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
   <meta property="og:url" content="https://esihsi.github.io/vanistream.html">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -380,11 +380,11 @@
 
         <div class="vs-kpis">
           <div class="vs-kpi">
-            <strong>525+</strong>
+            <strong>550+</strong>
             <span>Live calls across studio &amp; probes</span>
           </div>
           <div class="vs-kpi">
-            <strong>36</strong>
+            <strong>37</strong>
             <span>Verified, reproducible beta findings</span>
           </div>
           <div class="vs-kpi">
@@ -738,17 +738,17 @@
       </div>
     </section>
 
-    <!-- All 36 Verified Findings -->
+    <!-- All 37 Verified Findings -->
     <section class="section">
       <div class="container">
         <span class="eyebrow">Beta Tester Log</span>
-        <h2 class="section-title">All 36 verified findings.</h2>
+        <h2 class="section-title">All 37 verified findings.</h2>
         <p class="section-subtitle">
           Every entry maps to real live API runs with reproducible <code>request_id</code>s. Filter by category or copy any ID straight into a report.
         </p>
 
         <div class="vs-filters" role="tablist" aria-label="Filter findings">
-          <button type="button" class="vs-filter active" data-cat="all">All (36)</button>
+          <button type="button" class="vs-filter active" data-cat="all">All (37)</button>
           <button type="button" class="vs-filter" data-cat="audio">Audio &amp; DSP</button>
           <button type="button" class="vs-filter" data-cat="tags">Tags &amp; Cadence</button>
           <button type="button" class="vs-filter" data-cat="routing">Routing &amp; LLM</button>
@@ -765,7 +765,7 @@
         <span class="eyebrow">Try It Yourself</span>
         <h2 class="section-title">Run offline demo mode or live benchmarks.</h2>
         <p class="section-subtitle">
-          90 unit and integration tests pass offline with zero API key needed. The web studio keeps Chat minimal and puts a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings) under the <strong>Developer</strong> tab. Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 105B multi-turn eval harness, 10-language probe, or 8-turn NoBroker multi-mood harness.
+          101 unit and integration tests pass offline with zero API key needed. The web studio keeps Chat minimal and puts a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings) under the <strong>Developer</strong> tab. Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 105B multi-turn eval harness, 10-language probe, or 8-turn NoBroker multi-mood harness.
         </p>
 
         <div class="vs-code">git clone https://github.com/esihsi/vanistream.git
@@ -773,7 +773,7 @@ cd vanistream
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run 90 tests (offline)
+# 1. Run 101 tests (offline)
 pytest -v
 
 # 2. Launch web UI in Demo Mode (no API key required)
@@ -1109,6 +1109,14 @@ python scripts/multilang_probe.py --speaker aparna_hi_customer</div>
           title: 'llm_eval.py sweep: Hindi-echo collapse, fake correction & wrapper leak',
           body: 'Across 63 live Sarvam 105B eval calls, single-turn JSON A/B was 40/40 clean, dropdown language switches passed 4/4 on attempt 1, and turn isolation/script purity passed 2/2. Caught systematic Hindi-echo collapse on mr_49/gu_89/bn_69/bn_79, a sycophantic apology repeating "पंचाश" (50 instead of 85), a pin-vs-inline override gap, and an attempt-3 pseudo-dict wrapper leak — all fixed with wrapper stripping, history-preserving inline override & tighter native-script eval checks.',
           req: '20261229_aea8e010-7d0a-4aee-b14b-f1ca797c5bc1'
+        },
+        {
+          id: 'F37',
+          cat: 'routing',
+          sev: 'warn',
+          title: 'Live ws_binary wins (475–564 ms), split en/hi reply, gender bleed & clip=7',
+          body: '8/8 live turns ran over binary WebSockets (warm TTFA 475–564 ms, 279 ms cache-hit opener, parallel Sarvam 105B saving ~480 ms on a cold Prism turn). Caught an English opener + Hindi beat2 split on "reply in english from now", persona gender bleeding onto the user ("बिता रही होंगी"), a South vs Central Asia self-contradiction, and silent peak=-0.0 dB clip=7 (warn=[]) on Fast TTS — fixed via late-arrival jitter buffering, sticky inline language switching, history-preserving retry & self-only gender rules.',
+          req: '20261229_70c0bf71-5856-4e0b-ba6b-3927cf421925'
         }
       ];
 
