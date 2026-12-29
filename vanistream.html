@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VaniStream — Production Expressive TTS Runtime · Anshuman Upadhyay</title>
-  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 34 verified findings across 435+ live calls and 10 Indian languages.">
+  <meta name="description" content="VaniStream: a real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness built for the Sarvam Year-End Hackathon (Beta Testers Track) — 34 verified findings across 460+ live calls and 10 Indian languages.">
   <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://esihsi.github.io/vanistream.html">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="VaniStream — Expressive TTS, Hardened for Production">
-  <meta property="og:description" content="34 verified field findings across 435+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
+  <meta property="og:description" content="34 verified field findings across 460+ live calls &amp; 10 Indian languages: alternating latency benchmarks, adversarial tag sanitization (3.15x faster), -1.0 dBTP soft limiting, and hybrid Prism routing.">
   <meta property="og:url" content="https://esihsi.github.io/vanistream.html">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -380,7 +380,7 @@
 
         <div class="vs-kpis">
           <div class="vs-kpi">
-            <strong>435+</strong>
+            <strong>460+</strong>
             <span>Live calls across studio &amp; probes</span>
           </div>
           <div class="vs-kpi">
@@ -765,7 +765,7 @@
         <span class="eyebrow">Try It Yourself</span>
         <h2 class="section-title">Run offline demo mode or live benchmarks.</h2>
         <p class="section-subtitle">
-          76 unit and integration tests pass offline with zero API key needed. The web studio keeps Chat minimal and puts a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings) under the <strong>Developer</strong> tab. Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
+          84 unit and integration tests pass offline with zero API key needed. The web studio keeps Chat minimal and puts a live <strong>Gantt latency waterfall</strong> (STT ▸ Prism ▸ 105B ▸ Fast Runway ▸ Expressive TTS) and <strong>1-click bug-bundle exporter</strong> (<code>JSON</code>/<code>Markdown</code> with <code>request_id</code>s, peaks, and warnings) under the <strong>Developer</strong> tab. Add <code>SARVAM_API_KEY</code> to run the live evaluation suite, 10-language probe, or 8-turn NoBroker multi-mood harness.
         </p>
 
         <div class="vs-code">git clone https://github.com/esihsi/vanistream.git
@@ -773,7 +773,7 @@ cd vanistream
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run 76 tests (offline)
+# 1. Run 84 tests (offline)
 pytest -v
 
 # 2. Launch web UI in Demo Mode (no API key required)
@@ -1082,16 +1082,16 @@ python scripts/multilang_probe.py --speaker aparna_hi_customer</div>
           id: 'F33',
           cat: 'routing',
           sev: 'ok',
-          title: '101-turn Railway run: 0% fallbacks, Indic JSON retry skew & 164 ms bn-IN',
-          body: 'Across 101 PII-redacted live turns (5 users, 4 languages, breaker closed, 0 evictions), retry/plain-text hardening drove degraded fallbacks to 0/101 (0%) with Perceived TTFA 627.4/961.4 ms and Expressive TTS backend 174.1/188.6 ms p50/p95 (fastest: 164.1 ms bn-IN, +4890 ms runway). Exposed sharp Indic skew in Sarvam 105B JSON-mode retries (>450 ms: hi-IN 28.8%, bn-IN 22.2%, en-IN 0.0%) and 16 silent peak_clipping events across hi-IN/en-IN Fast TTS.',
-          req: '20261227_02080109-5ede-4511-bbcd-bf0720aacccb'
+          title: '180-turn Railway telemetry: 0% fallbacks, pack_beats() & untagged Flash demotion',
+          body: 'Across 180 PII-redacted live turns (10 users, 4 languages, breaker closed, Perceived TTFA 669.8/991.7 ms, Expressive TTS 206.3/450.4 ms, 0 degraded fallbacks), exposed up to 17-call per-sentence TTS fan-out (fixed via pack_beats()) and 7/10 Expressive-routed turns having zero emotion tags (now demoted to packed Fast TTS). Also logged 28/180 silent peak_clipping turns (incl. en-IN Fast TTS) and 1883 ms Fast spike.',
+          req: '20261228_7fa150d9-665e-4d3b-bc48-e5b4853e18f6'
         },
         {
           id: 'F34',
           cat: 'multilang',
           sev: 'warn',
           title: 'Mid-chat language switch stays stuck in Hindi on Sarvam 105B',
-          body: 'When a session starts in hi-IN with Devanagari turns in history and the user switches the language dropdown midway (e.g. to bn-IN or en-IN), Sarvam 105B keeps replying in Hindi despite system script rules. Fixed with zero Devanagari priming outside hi-IN, recency target-language locking on the final user turn, and a 1-shot history-free rescue retry if script mismatch still occurs.',
+          body: 'When a session starts in hi-IN with Devanagari history and the user switches languages midway (via dropdown or typed script), Sarvam 105B stays stuck in Hindi. Fixed with Unicode script auto-detection when unpinned, keeping conversational "Reply in X" cues in chat memory, zero Devanagari priming outside hi-IN, recency target-language locking, and a 1-shot history-free rescue retry.',
           req: 'runtime-fix-sarvam-client'
         }
       ];
