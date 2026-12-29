@@ -411,23 +411,23 @@
         <div class="rag-steps reveal" style="margin-top:22px;">
           <div class="rag-step">
             <span class="step-num">01 / ROUTE</span>
-            <h3>Hybrid Prism Gate</h3>
-            <p>Combines binary <code>noul</code> with <code>choice + score</code> so calm turns stay on fast TTS while emotional support turns escalate cleanly (~71–97 ms warm).</p>
+            <h3>Parallel Prism &amp; 105B</h3>
+            <p>Prism and Sarvam 105B run in parallel (warm ~71–135 ms). Routing combines <code>noul &ge; 0.55</code> with <code>choice + score &ge; 1.2</code>, demoting untagged beats to fast TTS.</p>
           </div>
           <div class="rag-step">
             <span class="step-num">02 / COMPILE</span>
             <h3>Indic Pre-TTS &amp; Lint</h3>
-            <p>Expands dates/INR, transliterates cities, flattens cross-closed conflicting tags, injects Indic speaker gender rules, and caps chunks at 480 chars.</p>
+            <p>Expands dates/INR, transliterates cities, flattens cross-closed conflicting tags, separates persona vs. user gender, and packs chunks up to 480 chars.</p>
           </div>
           <div class="rag-step">
             <span class="step-num">03 / STREAM</span>
-            <h3>Runway &amp; Resilience</h3>
-            <p>Streams raw 16-bit PCM incrementally with a SHA-256 cache, 429/503 circuit breaker fallback, and instant upstream HTTP barge-in cancellation.</p>
+            <h3>ws_binary &amp; 4 Breakers</h3>
+            <p>Streams raw PCM16 over <code>/ws/turn</code> (SSE fallback) with an adaptive jitter buffer, 2-tier SHA-256 + clause cache, 4 windowed breakers (STT, LLM, global, segment), and <code>CancellationBus</code> barge-in.</p>
           </div>
           <div class="rag-step">
             <span class="step-num">04 / VERIFY</span>
-            <h3>DSP &amp; Audio Safety</h3>
-            <p>Zero-LLM checks catch silent 0.0 dBFS clips and collapsed speech rate, apply -1.0 dBTP soft limiting, and optionally verify verbatim via Saaras v4.</p>
+            <h3>Off-Loop DSP &amp; Logs</h3>
+            <p>Applies -1.0 dBTP soft limiting off-loop, caches <code>analyze_wav</code> checks, crossfades stitched WAVs (45 ms), logs PII-redacted all-turn telemetry, and verifies verbatim via Saaras v4.</p>
           </div>
         </div>
       </div>
