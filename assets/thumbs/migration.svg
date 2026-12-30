@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#f7f7f5" stroke="#e4e4e0" stroke-width="1"/>
+  <rect x="20" y="42" width="38" height="72" rx="4" fill="#fff" stroke="#999" stroke-width="1.6"/>
+  <line x1="28" y1="58" x2="50" y2="58" stroke="#bbb" stroke-width="2.5"/>
+  <line x1="28" y1="70" x2="50" y2="70" stroke="#bbb" stroke-width="2.5"/>
+  <line x1="28" y1="82" x2="50" y2="82" stroke="#bbb" stroke-width="2.5"/>
+  <line x1="28" y1="94" x2="44" y2="94" stroke="#bbb" stroke-width="2.5"/>
+  <path d="M66 64 L92 64 M84 56 L92 64 L84 72" fill="none" stroke="#f09228" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 90 L92 90 M84 82 L92 90 L84 98" fill="none" stroke="#1772d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="42" width="38" height="72" rx="4" fill="#fff" stroke="#1772d0" stroke-width="1.8"/>
+  <line x1="110" y1="58" x2="132" y2="58" stroke="#1772d0" stroke-width="2.5"/>
+  <line x1="110" y1="70" x2="132" y2="70" stroke="#1772d0" stroke-width="2.5"/>
+  <line x1="110" y1="82" x2="132" y2="82" stroke="#1772d0" stroke-width="2.5"/>
+  <line x1="110" y1="94" x2="126" y2="94" stroke="#f09228" stroke-width="2.5"/>
+  <text x="80" y="148" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#555">60M &lt; 5 MIN</text>
+</svg>
