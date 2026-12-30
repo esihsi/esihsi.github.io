@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#f7f7f5" stroke="#e4e4e0" stroke-width="1"/>
+  <g fill="#fff" stroke="#1772d0" stroke-width="1.5">
+    <rect x="20" y="34" width="28" height="22" rx="3"/>
+    <rect x="20" y="66" width="28" height="22" rx="3"/>
+    <rect x="20" y="98" width="28" height="22" rx="3"/>
+  </g>
+  <g stroke="#8fb7df" stroke-width="1.4" fill="none">
+    <line x1="48" y1="45" x2="72" y2="62"/><line x1="48" y1="77" x2="72" y2="62"/>
+    <line x1="48" y1="77" x2="72" y2="96"/><line x1="48" y1="109" x2="72" y2="96"/>
+    <line x1="96" y1="62" x2="114" y2="79"/><line x1="96" y1="96" x2="114" y2="79"/>
+  </g>
+  <rect x="72" y="50" width="24" height="24" rx="4" fill="#1772d0"/>
+  <rect x="72" y="84" width="24" height="24" rx="4" fill="#1772d0" opacity="0.72"/>
+  <circle cx="126" cy="79" r="14" fill="#f09228" opacity="0.92"/>
+  <text x="126" y="83" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700" fill="#fff">RAG</text>
+  <text x="80" y="148" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#555">BM25 + DENSE</text>
+</svg>

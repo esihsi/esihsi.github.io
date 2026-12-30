@@ -602,8 +602,17 @@
     projectCards.forEach(card => {
       card.addEventListener('click', () => openProject(card.dataset.projectId));
     });
+    document.querySelectorAll('[data-open-project]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        openProject(btn.dataset.openProject);
+      });
+    });
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
     drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+    });
     document.getElementById('drawer-prev').addEventListener('click', () => {
       activeProjectIdx = (activeProjectIdx - 1 + PROJECTS.length) % PROJECTS.length;
       renderProject(PROJECTS[activeProjectIdx]);
@@ -779,7 +788,7 @@
         if (!proj) return;
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'btn btn-secondary btn-sm';
+        b.className = 'filter-link';
         b.textContent = proj.title.split('—')[0].trim() + ' →';
         b.addEventListener('click', () => openProject(pid));
         stackDetailLinks.appendChild(b);
@@ -789,7 +798,7 @@
         a.href = info.external.href;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.className = 'btn btn-primary btn-sm';
+        a.className = 'filter-link';
         a.textContent = info.external.label;
         stackDetailLinks.appendChild(a);
       }
@@ -866,13 +875,12 @@
       const sigW = Math.sqrt(aBar);
       const noiW = Math.sqrt(Math.max(0, 1 - aBar));
 
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      ddpmCtx.fillStyle = isDark ? '#0f151b' : '#f8fafc';
+      ddpmCtx.fillStyle = '#f7f7f5';
       ddpmCtx.fillRect(0, 0, W, H);
 
       if (sigW > 0.35) {
         ddpmCtx.save();
-        ddpmCtx.strokeStyle = isDark ? `rgba(45,212,191,${(sigW - 0.35) * 0.18})` : `rgba(15,118,110,${(sigW - 0.35) * 0.15})`;
+        ddpmCtx.strokeStyle = `rgba(23,114,208,${(sigW - 0.35) * 0.22})`;
         ddpmCtx.lineWidth = 1;
         [58, 86, 114].forEach(r => {
           ddpmCtx.beginPath();
@@ -882,9 +890,7 @@
         ddpmCtx.restore();
       }
 
-      const colors = isDark
-        ? { accent: '#2dd4bf', brass: '#5eead4', ink: '#f1f5f9', muted: 'rgba(184,196,208,0.45)' }
-        : { accent: '#0f766e', brass: '#14b8a6', ink: '#0f172a', muted: 'rgba(71,85,105,0.4)' };
+      const colors = { accent: '#1772d0', brass: '#f09228', ink: '#111111', muted: 'rgba(85,85,85,0.45)' };
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];

@@ -3,35 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anshuman Upadhyay — Home</title>
-  <meta name="description" content="Anshuman Upadhyay — born in Calcutta, B.Tech from NIT Warangal, ISB Hyderabad alum, working in Bengaluru. I love science, technology, history, football, cricket, and stock markets.">
+  <title>Anshuman Upadhyay</title>
+  <meta name="description" content="Anshuman Upadhyay — Tech Lead and Distributed Systems Architect at American Express (ex-Oracle Cloud). Born in Calcutta, NIT Warangal, ISB Hyderabad, IISc Bengaluru.">
   <meta name="author" content="Anshuman Upadhyay">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#1772d0">
   <link rel="canonical" href="https://esihsi.github.io/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Anshuman Upadhyay — Home">
-  <meta property="og:description" content="Born in Calcutta, NIT Warangal, ISB Hyderabad, Bengaluru. Science, technology, history, football, cricket & stock markets.">
+  <meta property="og:title" content="Anshuman Upadhyay">
+  <meta property="og:description" content="Tech Lead & Distributed Systems Architect at American Express. Active-active payments, Hybrid RAG, DDPMs, science, history, football, cricket & stock markets.">
   <meta property="og:url" content="https://esihsi.github.io/">
-  <meta property="og:image" content="https://esihsi.github.io/assets/hero-architecture.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@humourbot">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('au-theme');
-        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 
   <script type="application/ld+json">
@@ -56,121 +44,279 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <header class="site-header" id="site-header">
-    <div class="container nav-inner">
-      <a href="./index.html" class="brand" aria-label="Anshuman Upadhyay home">
-        <span class="brand-mark" aria-hidden="true">AU</span>
-        <span>Anshuman Upadhyay</span>
-      </a>
+  <main class="page" id="main-content">
+    <!-- ============ Bio Header (Jon Barron Template) ============ -->
+    <header class="bio">
+      <div class="bio-text bio-text-full">
+        <h1 class="name">Anshuman Upadhyay</h1>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="./index.html" class="active" aria-current="page">Home</a>
-        <a href="./work.html">Work</a>
-        <a href="./experience.html">Experience</a>
-        <a href="./ai.html">AI Lab</a>
-        <a href="./comments.html">Comments</a>
-        <a href="./visitors.html">Visitors</a>
-      </nav>
+        <p>
+          Born in Calcutta in the mid-1990s, I traveled South to Warangal to complete my B.Tech degree from <a href="https://www.nitw.ac.in/" target="_blank" rel="noopener">NIT Warangal</a> and then to Bangalore for work. Somewhere along the line, I also went to <a href="https://www.isb.edu/" target="_blank" rel="noopener">ISB, Hyderabad</a>, and completed the Applied AI certification from <a href="https://iisc.ac.in/" target="_blank" rel="noopener">IISc Bengaluru</a> (Top 0.1%).
+        </p>
 
-      <div class="nav-actions">
-        <button type="button" class="cmd-trigger" id="cmd-open-btn" aria-label="Quick search and jump">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-          </svg>
-          <span class="cmd-label">Jump</span>
-          <kbd>⌘K</kbd>
-        </button>
+        <p>
+          I am a Senior Software Engineer II and Tech Lead at <a href="https://www.americanexpress.com/" target="_blank" rel="noopener">American Express</a> (promoted 3× in 5 years), leading 15 engineers on active-active payment networks and production AI systems. Previously, I worked on load balancing and compute at <a href="https://www.oracle.com/cloud/" target="_blank" rel="noopener">Oracle Cloud</a>.
+        </p>
 
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-          </svg>
-          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-        </button>
+        <p>
+          I love science, technology, history, football, and cricket. Of late, stock markets are taking up much of my time and mental space. It's a game and it's addictive.
+        </p>
 
-        <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-resume-nav" id="nav-resume-btn">
-          Resume
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M7 17L17 7M9 7h8v8"/>
-          </svg>
-        </a>
-
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-        </button>
+        <p class="bio-links">
+          <a href="mailto:anshumanupadhyay1@gmail.com" id="home-email-link">Email</a> &nbsp;/&nbsp;
+          <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener">CV</a> &nbsp;/&nbsp;
+          <a href="https://x.com/humourbot" target="_blank" rel="noopener">Twitter</a> &nbsp;/&nbsp;
+          <a href="https://linkedin.com/in/esihsi" target="_blank" rel="noopener">LinkedIn</a> &nbsp;/&nbsp;
+          <a href="https://github.com/esihsi" target="_blank" rel="noopener">GitHub</a> &nbsp;/&nbsp;
+          <a href="./comments.html">Comments</a> &nbsp;/&nbsp;
+          <a href="./visitors.html">Visitors</a>
+        </p>
       </div>
-    </div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  </header>
+    </header>
 
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="./index.html">Home</a>
-    <a href="./work.html">Work &amp; Architecture</a>
-    <a href="./experience.html">Experience &amp; Education</a>
-    <a href="./ai.html">AI Lab</a>
-    <a href="./comments.html">Comments</a>
-    <a href="./visitors.html">Visitors</a>
-    <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener" class="btn btn-primary mobile-resume">Download Resume (PDF)</a>
-  </nav>
+    <!-- ============ Selected Work (Jon Barron Paper Rows) ============ -->
+    <section class="section-header" id="work">
+      <h2>Selected Work</h2>
+      <p>
+        I work on high-throughput distributed systems, payment resiliency, and applied AI. Some projects are <span class="highlight">highlighted</span>.
+      </p>
+    </section>
 
-  <main id="main-content">
-    <section class="home-hero">
-      <div class="container">
-        <div class="home-solo">
-          <h1 class="sr-only">Anshuman Upadhyay</h1>
-
-          <div class="home-story">
-            <p>
-              Born in <strong>Calcutta</strong> in the mid-1990s, I traveled South to Warangal to complete my B.Tech degree from <strong>NIT Warangal</strong> and then to <strong>Bangalore</strong> for work. Somewhere along the line, I also went to <strong>ISB, Hyderabad</strong>.
-            </p>
-            <p>
-              I love science, technology, history, football, and cricket. Of late, stock markets are taking up much of my time and mental space. It's a game and it's addictive.
-            </p>
-            <p>
-              Hit me up on my
-              <a href="mailto:anshumanupadhyay1@gmail.com" class="inline-link" id="home-email-link">email</a>,
-              <a href="https://x.com/humourbot" target="_blank" rel="noopener" class="inline-link" id="home-twitter-link">Twitter</a>,
-              <a href="https://linkedin.com/in/esihsi" target="_blank" rel="noopener" class="inline-link" id="home-linkedin-link">LinkedIn</a>,
-              or post a comment on my website
-              <a href="./comments.html" class="inline-link" id="home-comments-link">here</a>
-              to get in touch.
-            </p>
-            <p>
-              Latest build: <a href="./vanistream.html" class="inline-link" id="home-vanistream-link"><strong>VaniStream</strong></a> — a production expressive TTS runtime &amp; live eval suite built for the Sarvam Year-End Hackathon (<a href="https://vanistream-production.up.railway.app/" target="_blank" rel="noopener" class="inline-link" id="home-vanistream-live-link">try live demo ↗</a>).
-            </p>
+    <section class="papers" aria-label="Selected projects">
+      <!-- Highlighted: VaniStream -->
+      <article class="paper highlighted">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/vanistream.svg" alt="VaniStream audio waveform diagram" width="160" height="160">
           </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./vanistream.html">VaniStream — Production Expressive TTS Runtime</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong></div>
+          <div class="paper-venue"><em>Sarvam Year-End Hackathon (Beta Testers Track)</em>, 2026 &nbsp;<strong class="award-highlight">(Featured)</strong></div>
+          <div class="paper-links">
+            <a href="./vanistream.html">showcase page</a> /
+            <a href="./vanistream.html#architecture">architecture</a>
+          </div>
+          <p class="paper-desc">
+            A real-time Flash-to-Pro hybrid expressive TTS runtime and evaluation harness covering 37 verified findings across 550+ live calls, 10 Indian languages, and 104 tests.
+          </p>
+        </div>
+      </article>
+
+      <!-- Highlighted: Global Active-Active Data Resiliency -->
+      <article class="paper highlighted">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/resiliency.svg" alt="7-datacenter active-active replication graph" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./work.html?project=global-resiliency">Global Active-Active Data Resiliency (NeMo)</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong> (Tech Lead, 15 engineers led, 50+ impacted)</div>
+          <div class="paper-venue"><em>American Express</em>, 2020–Present</div>
+          <div class="paper-links">
+            <a href="./work.html?project=global-resiliency">engineering brief</a> /
+            <a href="./work.html?arch=resiliency#architecture">blueprint</a>
+          </div>
+          <p class="paper-desc">
+            Active-active Apache Kafka replication across 7 global data centers (&lt;15 min RPO), supporting $60B+ annual revenue at 24K QPS and 99.999% availability. Authored 10+ ADRs adopted across 15+ teams.
+          </p>
+        </div>
+      </article>
+
+      <!-- Highlighted: Internal AI Knowledge Base Platform -->
+      <article class="paper highlighted">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/rag.svg" alt="Hybrid RAG retrieval pipeline diagram" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./work.html?project=ai-knowledge-base">Internal AI Knowledge Base Platform (Hybrid RAG)</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong></div>
+          <div class="paper-venue"><em>American Express · Production AI</em></div>
+          <div class="paper-links">
+            <a href="./work.html?project=ai-knowledge-base">engineering brief</a> /
+            <a href="./work.html?arch=rag#architecture">blueprint</a> /
+            <a href="./ai.html">AI Lab</a>
+          </div>
+          <p class="paper-desc">
+            Python-based versioned code-to-knowledge platform indexing 100+ microservice repositories via BM25 + dense embeddings, cross-encoder reranking, multi-step RAG self-validation, and data guardrails; adopted by 500+ engineers.
+          </p>
+        </div>
+      </article>
+
+      <!-- Clearing-to-Auth Matching Engine -->
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/matching.svg" alt="Clearing-to-authorization matching stream diagram" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./work.html?project=clearing-auth">High-Throughput Clearing-to-Auth Matching Engine</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong></div>
+          <div class="paper-venue"><em>American Express · Java 25, Vert.x, YugabyteDB (YCQL)</em></div>
+          <div class="paper-links">
+            <a href="./work.html?project=clearing-auth">engineering brief</a> /
+            <a href="./work.html?arch=matching#architecture">blueprint</a>
+          </div>
+          <p class="paper-desc">
+            Fuzzy-matching settlement engine processing 60M daily transactions (240M messages/day) at 100K write/sec (15ms P90) and 20K read/sec (20ms P90) with 99% accuracy. Flow-level Prometheus/Grafana observability cut MTTR from 1 hour to 5 minutes.
+          </p>
+        </div>
+      </article>
+
+      <!-- Global CPnS Migration -->
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/migration.svg" alt="Global CPnS Spark migration diagram" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./work.html?project=global-migration">Global CPnS Migration</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong></div>
+          <div class="paper-venue"><em>American Express · Apache Spark, Kafka, Couchbase</em></div>
+          <div class="paper-links">
+            <a href="./work.html?project=global-migration">engineering brief</a>
+          </div>
+          <p class="paper-desc">
+            Led technical migration of 60M daily transactions for Clearing, Pricing, and Settlement safeguarding $60B+ in annual revenue (+10% YoY), replicating 60M daily authorization records in under 5 minutes.
+          </p>
+        </div>
+      </article>
+
+      <!-- India Data Localization -->
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/localization.svg" alt="India data localization globe diagram" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./work.html?project=india-localization">India Data Localization — Disputes Resolution System</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong></div>
+          <div class="paper-venue"><em>American Express · RBI Mandate</em></div>
+          <div class="paper-links">
+            <a href="./work.html?project=india-localization">engineering brief</a>
+          </div>
+          <p class="paper-desc">
+            Cloud-native disputes resolution subsystem handling local and cross-border financial and non-financial disputes in India and globally ($30B settled annually), including a customer dispute lifecycle portal.
+          </p>
+        </div>
+      </article>
+
+      <!-- Daily Transaction Limits -->
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/limits.svg" alt="Real-time transaction limits threshold chart" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./work.html?project=daily-limits">Real-Time Daily Transaction Limits</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong></div>
+          <div class="paper-venue"><em>American Express · Java 25, Vert.x, Cassandra</em></div>
+          <div class="paper-links">
+            <a href="./work.html?project=daily-limits">engineering brief</a> /
+            <a href="./work.html?arch=limits#architecture">blueprint</a>
+          </div>
+          <p class="paper-desc">
+            Real-time issuer verification streaming enforcing RBI regulatory spend limits at 100ms P90 latency and 6K TPS, safeguarding $20M/month in India volume.
+          </p>
+        </div>
+      </article>
+
+      <!-- DDPM Research Capstone -->
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <img src="./assets/thumbs/ddpm.svg" alt="Denoising diffusion concentric rings diagram" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a class="papertitle" href="./ai.html">Denoising Diffusion Probabilistic Models (DDPMs)</a>
+          <div class="paper-authors"><strong>Anshuman Upadhyay</strong></div>
+          <div class="paper-venue"><em>IISc Bengaluru — Applied AI: Advanced Deep Learning Techniques</em>, Dec 2025 &nbsp;<strong class="award">(Top 0.1%)</strong></div>
+          <div class="paper-links">
+            <a href="./ai.html">interactive scrubber</a> /
+            <a href="https://github.com/esihsi/colab-ML" target="_blank" rel="noopener">code (colab-ML)</a>
+          </div>
+          <p class="paper-desc">
+            Capstone exploring forward Gaussian variance schedules and reverse denoising trajectories in PyTorch, paired with an interactive browser-based step scrubber.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ Miscellanea (Jon Barron Pastel Boxes) ============ -->
+    <section class="section-header" id="misc">
+      <h2>Miscellanea</h2>
+    </section>
+
+    <section class="misc" aria-label="Experience, education, and links">
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #fcb97d;">
+            <h2>Experience</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div><a href="./experience.html">American Express — Senior Software Engineer II, Tech Lead</a> <span class="muted">(Apr 2020–Present, promoted 3× in 5 yrs)</span></div>
+          <div><a href="./experience.html">Oracle — Member Technical Staff, OCI LBAAS &amp; EPM</a> <span class="muted">(Jun 2016–Apr 2020)</span></div>
+        </div>
+      </div>
+
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #aaba9e;">
+            <h2>Education</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div>Applied AI: Advanced Deep Learning, IISc Bengaluru <span class="muted">(Dec 2025 · Top 0.1%)</span></div>
+          <div>B.Tech, Electrical &amp; Electronics Engineering, NIT Warangal <span class="muted">(2012–2016)</span></div>
+          <div>Technology Entrepreneurship Programme, ISB Hyderabad <span class="muted">(2014–2015)</span></div>
+        </div>
+      </div>
+
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #c6b89e;">
+            <h2>Pages &amp; Tools</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div><a href="./work.html">Work &amp; Interactive Architecture Explorer</a></div>
+          <div><a href="./experience.html">Full Career Timeline &amp; CV</a></div>
+          <div><a href="./ai.html">AI Lab &amp; DDPM Denoising Demo</a></div>
+          <div><a href="./comments.html">Comments / Guestbook</a> <span class="muted">(GitHub Discussions)</span></div>
+          <div><a href="./visitors.html">Public Visitor Map</a></div>
+        </div>
+      </div>
+
+      <div class="misc-row">
+        <div class="misc-badge">
+          <div class="colored-box" style="background-color: #edd892;">
+            <h2>Skills</h2>
+          </div>
+        </div>
+        <div class="misc-links">
+          <div><strong>Languages &amp; APIs:</strong> Java 25, Golang, Python, Spring Boot, Vert.x, Apache Spark, REST, gRPC</div>
+          <div><strong>Distributed &amp; Data:</strong> Apache Kafka, YugabyteDB (YCQL), Cassandra, Redis, Couchbase, ElasticSearch, S3, Envoy, Nginx, Kubernetes, OpenShift, Docker, Consul, Vault, Terraform</div>
+          <div><strong>Observability &amp; AI:</strong> Prometheus, Grafana, Hybrid RAG (BM25 + Dense Embeddings, Reranking), PyTorch, DDPMs</div>
         </div>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <p>
+        © 2026 Anshuman Upadhyay · Layout adapted from <a href="https://jonbarron.info/" target="_blank" rel="noopener">Jon Barron's website</a>.
+      </p>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Anshuman Upadhyay</span>
-      <div class="footer-links">
-        <a href="https://github.com/esihsi" target="_blank" rel="noopener">GitHub</a>
-        <a href="./AnshumanUpadhyayResume.pdf" target="_blank" rel="noopener">Resume</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Quick navigation" aria-hidden="true">
-    <div class="cmd-dialog">
-      <div class="cmd-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-muted)">
-          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-        </svg>
-        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to a page, system, or action…" autocomplete="off">
-        <kbd style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);border:1px solid var(--border);padding:2px 6px;border-radius:4px;">ESC</kbd>
-      </div>
-      <div class="cmd-list" id="cmd-list"></div>
-    </div>
-  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./script.js" defer></script>
