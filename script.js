@@ -12,8 +12,8 @@
   const GITHUB_URL = 'https://github.com/esihsi';
   const COLAB_URL = 'https://github.com/esihsi/colab-ML';
   const RESUME_URL = './AnshumanUpadhyayResume.pdf';
-  // Set to your live visitor collector endpoint (e.g. Cloudflare Worker or Cloud Run URL)
-  const VISITORS_API_URL = '';
+  // Live Cloudflare Worker + KV public visitor counter (aggregated city/country only)
+  const VISITORS_API_URL = 'https://tight-cell-55ff.anshumanupadhyay1.workers.dev/visitors';
 
   /* ---------- Verified Production Case Study Data (AnshumanUpadhyayResume.pdf) ---------- */
   const PROJECTS = [
@@ -1323,7 +1323,10 @@
         })
         .catch(() => {
           statusEl.textContent = 'Unavailable';
-          if (bannerEl) bannerEl.hidden = false;
+          if (bannerEl) {
+            bannerEl.innerHTML = '<strong>Visitor data is temporarily unavailable.</strong> Please refresh in a moment — ad blockers can also block the counter request.';
+            bannerEl.hidden = false;
+          }
           renderTable();
         });
     }
